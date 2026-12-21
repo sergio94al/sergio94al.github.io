@@ -51,7 +51,16 @@
   .menu .ancho { display: flex; align-items: center; min-height: 4rem; }
   .menu a { color: inherit; text-decoration: none; white-space: nowrap; }
   .menu a:hover { text-decoration: underline; }
-  .menu ul { display: flex; gap: 1.75rem; }
+  .menu ul { display: flex; gap: 1.75rem; scrollbar-width: none; }
+  .menu .nombre { font-weight: 600; margin-right: auto; }
+  .menu [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .45em; }
+
+  /* Páginas: solo se ve la elegida en el menú */
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+  main { flex: 1; }
+  .js [data-page]:not(.activa) { display: none; }
+  .js .en-home .nombre { display: none; }
+  .js #conferences, .js #teaching, .js [data-page="experience"].dos { padding-top: 5.5rem; }
 
   /* Portada */
   .portada { background: var(--marca); color: var(--sobre-marca); }
@@ -66,7 +75,7 @@
   /* Fotos: se recortan solas al hueco */
   .foto { overflow: hidden; background: var(--tinte); color: var(--enlace); }
   .foto img, .foto svg { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .retrato { aspect-ratio: 4 / 5; background: #0072ce; color: #c4e9fa; }
+  .retrato { aspect-ratio: 4 / 5; background: #1b2a55; color: #a9bde6; }
 
   section { padding: 5.5rem 0; }
   h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -.01em; font-weight: 600; margin-bottom: 2rem; }
@@ -109,7 +118,10 @@
 
   @media (max-width: 50rem) {
     .ancho { width: calc(100% - 2.5rem); }
+    .menu .ancho { flex-wrap: wrap; row-gap: 0; padding: .5rem 0; }
+    .menu .nombre { width: 100%; }
     .menu ul { overflow-x: auto; padding: .5rem 0; gap: 1.4rem; }
+    .js #conferences, .js #teaching, .js [data-page="experience"].dos { padding-top: 4rem; }
     .portada .ancho { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-top: 2rem; }
     .retrato { aspect-ratio: 1; }
     section { padding: 4rem 0; }
@@ -121,17 +133,18 @@
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
-<nav class="menu" aria-label="Sections">
+<nav class="menu" aria-label="Main">
   <div class="ancho">
+    <a class="nombre" href="#home">Sergio Altares-López</a>
     <ul>
-      <li><a href="#news">News</a></li>
+      <li><a href="#home">Home</a></li>
       <li><a href="#research">Research</a></li>
       <li><a href="#publications">Publications</a></li>
-      <li><a href="#conferences">Conferences</a></li>
-      <li><a href="#outreach">Outreach</a></li>
+      <li><a href="#conferences">Talks and outreach</a></li>
       <li><a href="#teaching">Teaching</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -139,12 +152,13 @@
   </div>
 </nav>
 
-<header class="portada" id="home">
+<!-- PÁGINAS: todo lo que lleva el mismo data-page se ve junto al pulsar en el menú -->
+<header class="portada" id="home" data-page="home">
   <div class="ancho">
     <div class="texto">
       <h1>Sergio Altares-López</h1>
       <p class="cargo"><strong>Assistant Professor, PhD</strong><br>Department of Computer Systems<br>Escuela Técnica Superior de Ingeniería de Sistemas Informáticos (ETSISI)<br>Universidad Politécnica de Madrid (UPM)</p>
-      <p class="lema">Developing artificial intelligence and quantum-inspired algorithms for real problems in health and agriculture.</p>
+      <p class="lema">Developing artificial intelligence and quantum-inspired algorithms for real-world problems in health and agriculture.</p>
       <ul class="enlaces">
         <li><a class="principal" href="mailto:s.altaresl@upm.es">Email me</a></li>
         <li><a href="https://scholar.google.com/citations?user=Kt-IncYAAAAJ">Google Scholar</a></li>
@@ -162,7 +176,7 @@
 </header>
 
 <main>
-  <section class="sobre" id="about">
+  <section class="sobre" id="about" data-page="home">
     <div class="ancho">
       <h2>About me</h2>
       <p>I am an Assistant Professor at Universidad Politécnica de Madrid. My multidisciplinary research combines machine learning, evolutionary optimization and quantum-inspired computing to address problems in health, agriculture and other fields.</p>
@@ -170,7 +184,7 @@
     </div>
   </section>
 
-  <section class="seguida" id="news">
+  <section class="seguida" id="news" data-page="home">
     <div class="ancho">
       <h2>News</h2>
       <ul class="lista">
@@ -203,26 +217,26 @@
     </div>
   </section>
 
-  <section class="investigacion" id="research">
+  <section class="investigacion" id="research" data-page="research">
     <div class="ancho">
       <h2>Research</h2>
       <!-- IMÁGENES: investigacion-1.jpg, investigacion-2.jpg e investigacion-3.jpg
            Si las cambias, describe en inglés en alt="" lo que se ve en cada una. -->
       <div class="proyectos">
         <article class="proyecto destacado">
-          <figure class="foto"><img src="investigacion-1.jpg.jpg" alt="Illustration of many candidate quantum circuits with a simpler one highlighted at the center"></figure>
+          <figure class="foto"><img src="investigacion-1.jpg.jpg" alt="Illustration of a quantum circuit combined with a neural network"></figure>
           <div>
             <h3>Quantum machine learning</h3>
             <p>Quantum machine learning (QML) and quantum-inspired algorithms, from automatic circuit design to real-world applications in classification, image segmentation and prediction.</p>
           </div>
         </article>
         <article class="proyecto">
-          <figure class="foto"><img src="investigacion-2.jpg.jpg" alt="Illustration of a brain cross-section with two regions highlighted"></figure>
+          <figure class="foto"><img src="investigacion-2.jpg.jpg" alt="Illustration of a brain surrounded by MRI scans and neural networks"></figure>
           <h3>Artificial intelligence for medical applications</h3>
           <p>Machine learning and deep learning for medical imaging and clinical data, with a focus on explainable models that support diagnosis and disease assessment.</p>
         </article>
         <article class="proyecto">
-          <figure class="foto"><img src="investigacion-3.jpg.jpg" alt="Illustration of farmland seen from above, with some plots shown as pixelated data maps"></figure>
+          <figure class="foto"><img src="investigacion-3.jpg.jpg" alt="Illustration of farmland monitored by satellite and drone with data maps"></figure>
           <h3>Precision agriculture</h3>
           <p>Artificial intelligence, computer vision, sensing and automation systems for agriculture, from remote sensing and yield prediction to crop monitoring and weed detection.</p>
         </article>
@@ -230,7 +244,7 @@
     </div>
   </section>
 
-  <section id="publications">
+  <section id="publications" data-page="publications">
     <div class="ancho">
       <h2>Publications</h2>
       <h3 class="grupo">Journal articles</h3>
@@ -324,7 +338,7 @@
     </div>
   </section>
 
-  <section class="seguida" id="conferences">
+  <section class="seguida" id="conferences" data-page="talks">
     <div class="ancho">
       <h2>Conferences and talks</h2>
       <ul class="lista">
@@ -372,7 +386,7 @@
     </div>
   </section>
 
-  <section class="seguida" id="outreach">
+  <section class="seguida" id="outreach" data-page="talks">
     <div class="ancho">
       <h2>Books and outreach</h2>
       <ul class="lista">
@@ -389,7 +403,7 @@
     </div>
   </section>
 
-  <section class="docencia" id="teaching">
+  <section class="docencia" id="teaching" data-page="teaching">
     <div class="ancho">
       <h2>Teaching</h2>
       <ul class="lista">
@@ -409,23 +423,7 @@
     </div>
   </section>
 
-  <section class="seguida" id="service">
-    <div class="ancho">
-      <h2>Professional service</h2>
-      <ul class="lista">
-        <li>
-          <span class="fecha">Current</span>
-          <div>
-            <h3>Board Member</h3>
-            <p>Colegio Oficial de Ingenieros Técnicos Agrícolas de Centro, the professional association of agricultural technical engineers in central Spain</p>
-          </div>
-          <div class="ver"><a href="https://www.agricolascentro.org/colegio">Website</a></div>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="ancho dos">
+  <section class="ancho dos" data-page="experience">
     <div id="experience">
       <h2>Experience</h2>
       <ul class="lista">
@@ -465,6 +463,22 @@
       </ul>
     </div>
   </section>
+
+  <section class="seguida" id="service" data-page="experience">
+    <div class="ancho">
+      <h2>Professional service</h2>
+      <ul class="lista">
+        <li>
+          <span class="fecha">Current</span>
+          <div>
+            <h3>Board Member</h3>
+            <p>Colegio Oficial de Ingenieros Técnicos Agrícolas de Centro, the professional association of agricultural technical engineers in central Spain</p>
+          </div>
+          <div class="ver"><a href="https://www.agricolascentro.org/colegio">Website</a></div>
+        </li>
+      </ul>
+    </div>
+  </section>
 </main>
 
 <footer class="contacto" id="contact">
@@ -498,6 +512,36 @@
     if (img.complete && !img.naturalWidth) dibujar(img, n);
     else img.addEventListener("error", () => dibujar(img, n));
   });
+
+  // Páginas: muestra solo la que corresponde al enlace pulsado.
+  const titulo = document.title;
+  const enlacesMenu = document.querySelectorAll(".menu ul a");
+  function abrir() {
+    const id = location.hash.slice(1) || "home";
+    const destino = document.getElementById(id);
+    const bloque = destino && destino.closest("[data-page]");
+    const pagina = bloque ? bloque.dataset.page : "home";
+    const bloques = [...document.querySelectorAll("[data-page]")];
+    bloques.forEach(b => b.classList.toggle("activa", b.dataset.page === pagina));
+    document.body.classList.toggle("en-home", pagina === "home");
+    enlacesMenu.forEach(a => {
+      const d = document.getElementById(a.hash.slice(1)).closest("[data-page]");
+      if (d && d.dataset.page === pagina) {
+        a.setAttribute("aria-current", "page");
+        document.title = pagina === "home" ? titulo : a.textContent + " | Sergio Altares-López";
+      } else a.removeAttribute("aria-current");
+    });
+    const primero = bloques.find(b => b.dataset.page === pagina);
+    if (!destino || primero === bloque && (destino === bloque || id === "experience")) window.scrollTo({ top: 0, behavior: "instant" });
+    else destino.scrollIntoView({ behavior: "instant" });
+  }
+  // "Contact" baja al pie sin cambiar de página.
+  document.querySelector('.menu a[href="#contact"]').addEventListener("click", e => {
+    e.preventDefault();
+    document.getElementById("contact").scrollIntoView();
+  });
+  window.addEventListener("hashchange", abrir);
+  abrir();
 </script>
 </body>
 </html>
