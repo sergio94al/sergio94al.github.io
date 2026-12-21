@@ -51,7 +51,7 @@
   .menu .ancho { display: flex; align-items: center; min-height: 4rem; }
   .menu a { color: inherit; text-decoration: none; white-space: nowrap; }
   .menu a:hover { text-decoration: underline; }
-  .menu ul { display: flex; gap: 1.75rem; scrollbar-width: none; }
+  .menu ul { display: flex; gap: 1.75rem; }
   .menu .nombre { font-weight: 600; margin-right: auto; }
   .menu [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .45em; }
 
@@ -87,12 +87,9 @@
   /* Investigación */
   .investigacion { background: var(--tinte); }
   .investigacion .foto { background: var(--fondo); }
-  .proyectos { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem 2rem; }
+  .proyectos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
   .proyecto .foto { aspect-ratio: 3 / 2; margin-bottom: 1.25rem; }
   .proyecto p { margin-top: .5rem; color: var(--suave); max-width: 58ch; }
-  .destacado { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2rem; align-items: end; }
-  .destacado .foto { aspect-ratio: 16 / 10; margin: 0; }
-  .destacado h3 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); line-height: 1.12; }
 
   /* Listas */
   .lista li { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; gap: .5rem 2rem; padding: 1.5rem 0; border-top: 1px solid var(--linea); }
@@ -117,17 +114,17 @@
   .docencia, .seguida { padding-top: 0; }
 
   @media (max-width: 50rem) {
+    html { scroll-padding-top: 8rem; }
     .ancho { width: calc(100% - 2.5rem); }
     .menu .ancho { flex-wrap: wrap; row-gap: 0; padding: .5rem 0; }
     .menu .nombre { width: 100%; }
-    .menu ul { overflow-x: auto; padding: .5rem 0; gap: 1.4rem; }
+    .menu ul { flex-wrap: wrap; padding: .35rem 0 .5rem; gap: .35rem 1.4rem; }
     .js #conferences, .js #teaching, .js [data-page="experience"].dos { padding-top: 4rem; }
     .portada .ancho { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-top: 2rem; }
     .retrato { aspect-ratio: 1; }
     section { padding: 4rem 0; }
-    .proyectos, .destacado, .dos { grid-template-columns: minmax(0, 1fr); }
+    .proyectos, .dos { grid-template-columns: minmax(0, 1fr); }
     .proyectos { gap: 3rem; }
-    .destacado { gap: 1.25rem; }
     .dos, .docencia, .seguida { padding-top: 0; }
     .lista li, .dos .lista li { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
   }
@@ -142,7 +139,6 @@
     <a class="nombre" href="#home">Sergio Altares-López</a>
     <ul>
       <li><a href="#home">Home</a></li>
-      <li><a href="#research">Research</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#conferences">Talks and outreach</a></li>
       <li><a href="#teaching">Teaching</a></li>
@@ -181,7 +177,31 @@
     </div>
   </section>
 
-  <section class="seguida" id="news" data-page="home">
+  <section class="investigacion" id="research" data-page="home">
+    <div class="ancho">
+      <h2>Research</h2>
+      <!-- IMÁGENES: si las cambias, describe en inglés en alt="" lo que se ve en cada una. -->
+      <div class="proyectos">
+        <article class="proyecto">
+          <figure class="foto"><img src="investigacion-1.jpg.jpg" alt="Illustration of a quantum circuit combined with a neural network"></figure>
+          <h3>Quantum machine learning</h3>
+          <p>Quantum machine learning (QML) and quantum-inspired algorithms, from automatic circuit design to real-world applications in classification, image segmentation and prediction.</p>
+        </article>
+        <article class="proyecto">
+          <figure class="foto"><img src="investigacion-2.jpg.jpg" alt="Illustration of a brain surrounded by MRI scans and neural networks"></figure>
+          <h3>Artificial intelligence for medical applications</h3>
+          <p>Machine learning and deep learning for medical imaging and clinical data, with a focus on explainable models that support diagnosis and disease assessment.</p>
+        </article>
+        <article class="proyecto">
+          <figure class="foto"><img src="investigacion-3.jpg.jpg" alt="Illustration of farmland monitored by satellite and drone with data maps"></figure>
+          <h3>Precision agriculture</h3>
+          <p>Artificial intelligence, computer vision, sensing and automation systems for agriculture, from remote sensing and yield prediction to crop monitoring and weed detection.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" data-page="home">
     <div class="ancho">
       <h2>News</h2>
       <ul class="lista">
@@ -211,32 +231,6 @@
           <div class="ver"><a href="https://www.etsisi.upm.es/sistemas-informaticos/">Department</a></div>
         </li>
       </ul>
-    </div>
-  </section>
-
-  <section class="investigacion" id="research" data-page="research">
-    <div class="ancho">
-      <h2>Research</h2>
-      <!-- IMÁGENES: si las cambias, describe en inglés en alt="" lo que se ve en cada una. -->
-      <div class="proyectos">
-        <article class="proyecto destacado">
-          <figure class="foto"><img src="investigacion-1.jpg.jpg" alt="Illustration of a quantum circuit combined with a neural network"></figure>
-          <div>
-            <h3>Quantum machine learning</h3>
-            <p>Quantum machine learning (QML) and quantum-inspired algorithms, from automatic circuit design to real-world applications in classification, image segmentation and prediction.</p>
-          </div>
-        </article>
-        <article class="proyecto">
-          <figure class="foto"><img src="investigacion-2.jpg.jpg" alt="Illustration of a brain surrounded by MRI scans and neural networks"></figure>
-          <h3>Artificial intelligence for medical applications</h3>
-          <p>Machine learning and deep learning for medical imaging and clinical data, with a focus on explainable models that support diagnosis and disease assessment.</p>
-        </article>
-        <article class="proyecto">
-          <figure class="foto"><img src="investigacion-3.jpg.jpg" alt="Illustration of farmland monitored by satellite and drone with data maps"></figure>
-          <h3>Precision agriculture</h3>
-          <p>Artificial intelligence, computer vision, sensing and automation systems for agriculture, from remote sensing and yield prediction to crop monitoring and weed detection.</p>
-        </article>
-      </div>
     </div>
   </section>
 
