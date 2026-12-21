@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDITA: título de la pestaña y descripción para buscadores -->
+<title>[Tu nombre] | Página académica</title>
+<meta name="description" content="Página académica de [Tu nombre]: investigación, publicaciones y docencia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap" rel="stylesheet">
+<style>
+  /* COLORES: cambia --marca para dar otro tono a toda la página */
+  :root {
+    color-scheme: light dark;
+    --marca: #0033a0;
+    --sobre-marca: #ffffff;
+    --fondo: #ffffff;
+    --tinte: #e8f2fa;
+    --texto: #121b2b;
+    --suave: #4e5b6e;
+    --linea: #cbd7e4;
+    --enlace: #0057b0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fondo: #0f1520;
+      --tinte: #182231;
+      --texto: #e8eef6;
+      --suave: #a5b3c6;
+      --linea: #2e3b4e;
+      --enlace: #7cc8f2;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font: 1.0625rem/1.6 "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    overflow-wrap: break-word;
+  }
+  h1, h2, h3, p, ul, figure { margin: 0; }
+  ul { list-style: none; padding: 0; }
+  a { color: var(--enlace); text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  .ancho { width: min(76rem, 100% - 3rem); margin-inline: auto; }
+
+  /* Menú */
+  .menu { position: sticky; top: 0; z-index: 2; background: var(--marca); color: var(--sobre-marca); }
+  .menu .ancho { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; min-height: 4rem; }
+  .menu a { color: inherit; text-decoration: none; white-space: nowrap; }
+  .menu a:hover { text-decoration: underline; }
+  .menu .nombre { font-weight: 650; }
+  .menu ul { display: flex; gap: 1.75rem; }
+
+  /* Portada */
+  .portada { background: var(--marca); color: var(--sobre-marca); }
+  .portada .ancho { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 4rem; align-items: end; padding-top: 3rem; }
+  .portada .texto { padding-bottom: 4.5rem; }
+  h1 { font-size: clamp(2.9rem, 7.5vw, 6rem); line-height: .98; letter-spacing: -.03em; font-weight: 650; text-wrap: balance; }
+  .cargo { margin-top: 1.5rem; font-size: 1.2rem; }
+  .lema { margin-top: 1.25rem; font-size: 1.2rem; line-height: 1.5; max-width: 34ch; }
+  .enlaces { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+  .enlaces a { display: block; padding: .55rem 1.1rem; border: 1.5px solid currentColor; border-radius: .4rem; color: inherit; text-decoration: none; font-weight: 550; }
+  .enlaces a:hover, .enlaces .principal { background: var(--sobre-marca); color: var(--marca); border-color: var(--sobre-marca); }
+
+  /* Fotos: se recortan solas al hueco */
+  .foto { overflow: hidden; background: var(--tinte); color: var(--enlace); }
+  .foto img, .foto svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .retrato { aspect-ratio: 4 / 5; background: #0072ce; color: #c4e9fa; }
+
+  section { padding: 5.5rem 0; }
+  h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.02em; font-weight: 650; margin-bottom: 2.5rem; }
+  h3 { font-size: 1.35rem; line-height: 1.25; font-weight: 600; text-wrap: balance; }
+
+  .sobre p { font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.45; max-width: 46ch; }
+  .sobre p + p { margin-top: 1.25rem; font-size: 1.0625rem; line-height: 1.6; max-width: 65ch; color: var(--suave); }
+
+  /* Investigación */
+  .investigacion { background: var(--tinte); }
+  .investigacion .foto { background: var(--fondo); }
+  .proyectos { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem 2rem; }
+  .proyecto .foto { aspect-ratio: 3 / 2; margin-bottom: 1.25rem; }
+  .proyecto p { margin-top: .5rem; color: var(--suave); max-width: 58ch; }
+  .destacado { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2rem; align-items: end; }
+  .destacado .foto { aspect-ratio: 16 / 10; margin: 0; }
+  .destacado h3 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); line-height: 1.12; }
+
+  /* Listas */
+  .lista li { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; gap: .5rem 2rem; padding: 1.5rem 0; border-top: 1px solid var(--linea); }
+  .fecha { color: var(--suave); font-variant-numeric: tabular-nums; line-height: 1.7; }
+  .lista p { color: var(--suave); margin-top: .25rem; }
+  .lista .ver { display: flex; gap: 1rem; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; padding-top: 0; }
+  .dos .lista li { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; }
+  .dos h2 { font-size: 1.9rem; margin-bottom: 1.5rem; }
+
+  .contacto { background: var(--marca); color: var(--sobre-marca); padding: 4.5rem 0 2.5rem; }
+  .contacto h2 { margin-bottom: 1rem; }
+  .contacto a { color: inherit; font-size: clamp(1.2rem, 3vw, 1.8rem); }
+  .contacto p { margin-top: 3.5rem; font-size: .95rem; }
+
+  @media (max-width: 50rem) {
+    .ancho { width: calc(100% - 2.5rem); }
+    .menu .nombre { display: none; }
+    .menu ul { overflow-x: auto; padding: .5rem 0; gap: 1.4rem; }
+    .portada .ancho { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 2rem; }
+    .portada .texto { padding-bottom: 2.5rem; }
+    .retrato { aspect-ratio: 1; }
+    section { padding: 4rem 0; }
+    .proyectos, .destacado, .dos { grid-template-columns: minmax(0, 1fr); }
+    .proyectos { gap: 3rem; }
+    .destacado { gap: 1.25rem; }
+    .dos { padding-top: 0; }
+    .lista li, .dos .lista li { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<nav class="menu" aria-label="Secciones">
+  <div class="ancho">
+    <a class="nombre" href="#inicio">[Tu nombre]</a>
+    <ul>
+      <li><a href="#investigacion">Investigación</a></li>
+      <li><a href="#publicaciones">Publicaciones</a></li>
+      <li><a href="#docencia">Docencia</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="portada" id="inicio">
+  <div class="ancho">
+    <div class="texto">
+      <h1>[Tu nombre]</h1>
+      <p class="cargo">[Tu cargo], [Universidad]</p>
+      <p class="lema">[Una frase que explique qué investigas, sin tecnicismos.]</p>
+      <!-- ENLACES: pon tus direcciones y borra los que no uses -->
+      <ul class="enlaces">
+        <li><a class="principal" href="mailto:correo@example.com">Escríbeme</a></li>
+        <li><a href="https://scholar.google.com/">Google Scholar</a></li>
+        <li><a href="https://orcid.org/">ORCID</a></li>
+        <!-- Sube cv.pdf y quita estas marcas de comentario
+        <li><a href="cv.pdf">CV en PDF</a></li>
+        -->
+      </ul>
+    </div>
+    <!-- TU FOTO: súbela con el nombre foto.jpg (mejor vertical) -->
+    <figure class="foto retrato"><img src="foto.jpg" alt="Retrato de [Tu nombre]"></figure>
+  </div>
+</header>
+
+<main>
+  <section class="sobre" id="sobre-mi">
+    <div class="ancho">
+      <h2>Sobre mí</h2>
+      <p>[Dos frases: a qué te dedicas y qué pregunta guía tu trabajo.]</p>
+      <p>[Trayectoria, grupo de investigación o si buscas colaboraciones.]</p>
+    </div>
+  </section>
+
+  <section class="investigacion" id="investigacion">
+    <div class="ancho">
+      <h2>Investigación</h2>
+      <!-- FOTOS: súbelas como investigacion-1.jpg, investigacion-2.jpg e investigacion-3.jpg
+           (mejor horizontales). En alt="" describe lo que se ve en cada una. -->
+      <div class="proyectos">
+        <article class="proyecto destacado">
+          <figure class="foto"><img src="investigacion-1.jpg" alt="[Describe la foto]"></figure>
+          <div>
+            <h3>[Proyecto principal]</h3>
+            <p>[Qué estudias, cómo lo haces y por qué importa, en dos o tres frases.]</p>
+          </div>
+        </article>
+        <article class="proyecto">
+          <figure class="foto"><img src="investigacion-2.jpg" alt="[Describe la foto]"></figure>
+          <h3>[Segundo proyecto]</h3>
+          <p>[Una o dos frases sobre este proyecto.]</p>
+        </article>
+        <article class="proyecto">
+          <figure class="foto"><img src="investigacion-3.jpg" alt="[Describe la foto]"></figure>
+          <h3>[Tercer proyecto]</h3>
+          <p>[Una o dos frases sobre este proyecto.]</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="publicaciones">
+    <div class="ancho">
+      <h2>Publicaciones</h2>
+      <ul class="lista">
+        <!-- Copia desde <li> hasta </li> para añadir otra publicación -->
+        <li>
+          <span class="fecha">[Año]</span>
+          <div>
+            <h3>[Título del artículo]</h3>
+            <p>[Autores]. [Revista o congreso].</p>
+          </div>
+          <div class="ver"><a href="https://doi.org/">DOI</a></div>
+        </li>
+        <li>
+          <span class="fecha">[Año]</span>
+          <div>
+            <h3>[Título del artículo]</h3>
+            <p>[Autores]. [Revista o congreso].</p>
+          </div>
+          <div class="ver"><a href="https://doi.org/">DOI</a></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ancho dos">
+    <div id="docencia">
+      <h2>Docencia</h2>
+      <ul class="lista">
+        <li>
+          <span class="fecha">[Periodo]</span>
+          <div><h3>[Asignatura]</h3><p>[Grado o máster, universidad]</p></div>
+        </li>
+      </ul>
+    </div>
+    <div id="formacion">
+      <h2>Formación</h2>
+      <ul class="lista">
+        <li>
+          <span class="fecha">[Años]</span>
+          <div><h3>[Título obtenido]</h3><p>[Universidad]</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="contacto" id="contacto">
+  <div class="ancho">
+    <h2>Contacto</h2>
+    <a href="mailto:correo@example.com">correo@example.com</a>
+    <p>[Tu nombre]. Última actualización: [mes y año].</p>
+  </div>
+</footer>
+
+<script>
+  // Mientras falte una foto, dibuja curvas de nivel en su lugar.
+  function dibujar(img, n) {
+    let curvas = "";
+    for (let r = 1; r <= 17; r++) {
+      const puntos = [];
+      for (let g = 0; g < 360; g += 4) {
+        const a = g * Math.PI / 180;
+        const radio = r * 30 * (1 + .2 * Math.sin(2 * a + n) + .1 * Math.sin(3 * a + n * 2 + r * .12));
+        puntos.push((230 + n * 55 + radio * Math.cos(a)).toFixed(1) + "," + (210 + n * 25 + radio * Math.sin(a)).toFixed(1));
+      }
+      curvas += '<polygon points="' + puntos.join(" ") + '"/>';
+    }
+    const caja = document.createElement("div");
+    caja.style.height = "100%";
+    caja.innerHTML = '<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".65">' + curvas + "</svg>";
+    img.replaceWith(caja);
+  }
+  document.querySelectorAll(".foto img").forEach((img, n) => {
+    if (img.complete && !img.naturalWidth) dibujar(img, n);
+    else img.addEventListener("error", () => dibujar(img, n));
+  });
+</script>
+</body>
+</html>
