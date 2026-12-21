@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- EDITA: título de la pestaña y descripción para buscadores -->
-<title>[Sergio Altares López, PhD] | Página académica</title>
-<meta name="description" content="Página académica de [Tu nombre]: investigación, publicaciones y docencia.">
+<title>Sergio Altares-López, PhD | Universidad Politécnica de Madrid</title>
+<meta name="description" content="Sergio Altares-López, Assistant Professor at Universidad Politécnica de Madrid. Artificial intelligence, quantum-inspired algorithms and machine learning applications.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap" rel="stylesheet">
@@ -59,7 +58,7 @@
   .portada { background: var(--marca); color: var(--sobre-marca); }
   .portada .ancho { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 4rem; align-items: end; padding-top: 3rem; }
   .portada .texto { padding-bottom: 4.5rem; }
-  h1 { font-size: clamp(2.9rem, 7.5vw, 6rem); line-height: .98; letter-spacing: -.03em; font-weight: 650; text-wrap: balance; }
+  h1 { font-size: clamp(2.7rem, 6.6vw, 5.4rem); line-height: .98; letter-spacing: -.03em; font-weight: 650; text-wrap: balance; }
   .cargo { margin-top: 1.5rem; font-size: 1.2rem; }
   .lema { margin-top: 1.25rem; font-size: 1.2rem; line-height: 1.5; max-width: 34ch; }
   .enlaces { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
@@ -94,13 +93,21 @@
   .lista p { color: var(--suave); margin-top: .25rem; }
   .lista .ver { display: flex; gap: 1rem; }
   .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; padding-top: 0; }
-  .dos .lista li { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; }
+  .dos .lista li { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; }
   .dos h2 { font-size: 1.9rem; margin-bottom: 1.5rem; }
 
   .contacto { background: var(--marca); color: var(--sobre-marca); padding: 4.5rem 0 2.5rem; }
   .contacto h2 { margin-bottom: 1rem; }
   .contacto a { color: inherit; font-size: clamp(1.2rem, 3vw, 1.8rem); }
-  .contacto p { margin-top: 3.5rem; font-size: .95rem; }
+  .contacto p { margin-top: 1rem; }
+  .contacto .pie { margin-top: 3rem; font-size: .95rem; }
+  .grupo { margin: 3.5rem 0 1.25rem; color: var(--enlace); }
+  h2 + .grupo { margin-top: 0; }
+  .lista strong { color: var(--texto); font-weight: 600; }
+  #publications .lista h3 { font-size: 1.2rem; max-width: 46rem; }
+  #publications .lista p { max-width: 46rem; }
+  .todas { margin-top: 2rem; }
+  .docencia { padding-top: 0; }
 
   @media (max-width: 50rem) {
     .ancho { width: calc(100% - 2.5rem); }
@@ -121,127 +128,235 @@
 </head>
 <body>
 
-<nav class="menu" aria-label="Secciones">
+<nav class="menu" aria-label="Sections">
   <div class="ancho">
-    <a class="nombre" href="#inicio">[Tu nombre]</a>
+    <a class="nombre" href="#home">Sergio Altares-López</a>
     <ul>
-      <li><a href="#investigacion">Investigación</a></li>
-      <li><a href="#publicaciones">Publicaciones</a></li>
-      <li><a href="#docencia">Docencia</a></li>
-      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
-<header class="portada" id="inicio">
+<header class="portada" id="home">
   <div class="ancho">
     <div class="texto">
-      <h1>[Tu nombre]</h1>
-      <p class="cargo">[Tu cargo], [Universidad]</p>
-      <p class="lema">[Una frase que explique qué investigas, sin tecnicismos.]</p>
-      <!-- ENLACES: pon tus direcciones y borra los que no uses -->
+      <h1>Sergio Altares-López</h1>
+      <p class="cargo"><strong>Assistant Professor, PhD</strong><br>Department of Computer Systems<br>Escuela Técnica Superior de Ingeniería de Sistemas Informáticos (ETSISI)<br>Universidad Politécnica de Madrid (UPM)</p>
+      <p class="lema">I develop artificial intelligence and quantum-inspired algorithms for real problems in health and agriculture.</p>
       <ul class="enlaces">
-        <li><a class="principal" href="mailto:correo@example.com">Escríbeme</a></li>
-        <li><a href="https://scholar.google.com/">Google Scholar</a></li>
-        <li><a href="https://orcid.org/">ORCID</a></li>
-        <!-- Sube cv.pdf y quita estas marcas de comentario
-        <li><a href="cv.pdf">CV en PDF</a></li>
+        <li><a class="principal" href="mailto:s.altaresl@upm.es">Email me</a></li>
+        <li><a href="https://scholar.google.com/citations?user=Kt-IncYAAAAJ">Google Scholar</a></li>
+        <li><a href="https://orcid.org/0000-0002-0847-6113">ORCID</a></li>
+        <li><a href="https://github.com/sergio94al">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/sergio-altares-lopez94/">LinkedIn</a></li>
+        <!-- CV: sube cv.pdf y quita estas marcas de comentario
+        <li><a href="cv.pdf">CV</a></li>
         -->
       </ul>
     </div>
     <!-- TU FOTO: súbela con el nombre foto.jpg (mejor vertical) -->
-    <figure class="foto retrato"><img src="foto.jpg" alt="Retrato de [Tu nombre]"></figure>
+    <figure class="foto retrato"><img src="foto.jpg" alt="Portrait of Sergio Altares-López"></figure>
   </div>
 </header>
 
 <main>
-  <section class="sobre" id="sobre-mi">
+  <section class="sobre" id="about">
     <div class="ancho">
-      <h2>Sobre mí</h2>
-      <p>[Dos frases: a qué te dedicas y qué pregunta guía tu trabajo.]</p>
-      <p>[Trayectoria, grupo de investigación o si buscas colaboraciones.]</p>
+      <h2>About me</h2>
+      <p>I am an Assistant Professor at Universidad Politécnica de Madrid. My research brings together machine learning, evolutionary optimization and quantum-inspired computing.</p>
+      <p>I hold a PhD in Automatic Control and Robotics from Universidad Politécnica de Madrid, where my thesis dealt with generating optimized quantum circuits automatically for machine learning. Before joining the Department of Computer Systems, I was a postdoctoral researcher at LMU Klinikum in Munich, working on artificial intelligence for dementia. Earlier, I did my doctoral research at the Centre for Automation and Robotics (CSIC-UPM) and worked in industry as a data scientist.</p>
     </div>
   </section>
 
-  <section class="investigacion" id="investigacion">
+  <section class="investigacion" id="research">
     <div class="ancho">
-      <h2>Investigación</h2>
+      <h2>Research</h2>
       <!-- FOTOS: súbelas como investigacion-1.jpg, investigacion-2.jpg e investigacion-3.jpg
-           (mejor horizontales). En alt="" describe lo que se ve en cada una. -->
+           (mejor horizontales). En alt="" describe en inglés lo que se ve en cada una. -->
       <div class="proyectos">
         <article class="proyecto destacado">
-          <figure class="foto"><img src="investigacion-1.jpg" alt="[Describe la foto]"></figure>
+          <figure class="foto"><img src="investigacion-1.jpg" alt=""></figure>
           <div>
-            <h3>[Proyecto principal]</h3>
-            <p>[Qué estudias, cómo lo haces y por qué importa, en dos o tres frases.]</p>
+            <h3>Quantum-inspired machine learning</h3>
+            <p>Designing a good quantum circuit by hand is difficult. I use multi-objective genetic algorithms to generate circuits automatically, seeking models that are accurate and as simple as possible.</p>
           </div>
         </article>
         <article class="proyecto">
-          <figure class="foto"><img src="investigacion-2.jpg" alt="[Describe la foto]"></figure>
-          <h3>[Segundo proyecto]</h3>
-          <p>[Una o dos frases sobre este proyecto.]</p>
+          <figure class="foto"><img src="investigacion-2.jpg" alt=""></figure>
+          <h3>Artificial intelligence for medical imaging</h3>
+          <p>Models that combine brain MRI with clinical data to stage dementia severity, together with explainability methods that show which regions of an image a neural network relies on.</p>
         </article>
         <article class="proyecto">
-          <figure class="foto"><img src="investigacion-3.jpg" alt="[Describe la foto]"></figure>
-          <h3>[Tercer proyecto]</h3>
-          <p>[Una o dos frases sobre este proyecto.]</p>
+          <figure class="foto"><img src="investigacion-3.jpg" alt=""></figure>
+          <h3>Precision agriculture</h3>
+          <p>Crop yield prediction from satellite image sequences, and synthetic images from generative models to train weed detection systems.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section id="publicaciones">
+  <section id="publications">
     <div class="ancho">
-      <h2>Publicaciones</h2>
+      <h2>Publications</h2>
+      <h3 class="grupo">Journal articles</h3>
       <ul class="lista">
         <!-- Copia desde <li> hasta </li> para añadir otra publicación -->
         <li>
-          <span class="fecha">[Año]</span>
+          <span class="fecha">2026</span>
           <div>
-            <h3>[Título del artículo]</h3>
-            <p>[Autores]. [Revista o congreso].</p>
+            <h3>Multimodal ordinal modeling of CDR-based cognitive and functional severity using structural MRI and clinical data</h3>
+            <p>Boris-Stephan Rauchmann, Jonathan Laib, Buse Ercik, Robert Perneczky, <strong>Sergio Altares-López</strong>. <em>Scientific Reports</em>.</p>
           </div>
-          <div class="ver"><a href="https://doi.org/">DOI</a></div>
+          <div class="ver"><a href="https://arxiv.org/abs/2606.11794">Preprint</a></div>
         </li>
         <li>
-          <span class="fecha">[Año]</span>
+          <span class="fecha">2026</span>
           <div>
-            <h3>[Título del artículo]</h3>
-            <p>[Autores]. [Revista o congreso].</p>
+            <h3>Efficient hybrid quantum-classical neural networks generation for crop yield prediction using sequential satellite images</h3>
+            <p><strong>Sergio Altares-López</strong>, Juan José García-Ripoll, Angela Ribeiro. <em>Quantum Machine Intelligence</em>.</p>
           </div>
-          <div class="ver"><a href="https://doi.org/">DOI</a></div>
+          <div class="ver"><a href="https://doi.org/10.1007/s42484-026-00468-4">DOI</a></div>
+        </li>
+        <li>
+          <span class="fecha">2024</span>
+          <div>
+            <h3>Optimal quantum circuit generation for pixel segmentation in multiband images</h3>
+            <p><strong>Sergio Altares-López</strong>, Juan José García-Ripoll, Angela Ribeiro. <em>Applied Soft Computing, 166, 112175</em>.</p>
+          </div>
+          <div class="ver"><a href="https://doi.org/10.1016/j.asoc.2024.112175">DOI</a></div>
+        </li>
+        <li>
+          <span class="fecha">2024</span>
+          <div>
+            <h3>AutoQML: Automatic generation and training of robust quantum-inspired classifiers by using evolutionary algorithms on grayscale images</h3>
+            <p><strong>Sergio Altares-López</strong>, Juan José García-Ripoll, Angela Ribeiro. <em>Expert Systems with Applications, 244, 122984</em>.</p>
+          </div>
+          <div class="ver"><a href="https://doi.org/10.1016/j.eswa.2023.122984">DOI</a><a href="https://github.com/sergio94al/AutoQML-Quantum-Inspired-Kernels-by-Using-Genetic-Algorithms-for-Grayscale-images">Code</a></div>
+        </li>
+        <li>
+          <span class="fecha">2023</span>
+          <div>
+            <h3>Analysis of Stable Diffusion-derived fake weeds performance for training Convolutional Neural Networks</h3>
+            <p>Hugo Moreno, Adrià Gómez, <strong>Sergio Altares-López</strong>, Angela Ribeiro, Dionisio Andújar. <em>Computers and Electronics in Agriculture, 214, 108324</em>.</p>
+          </div>
+          <div class="ver"><a href="https://doi.org/10.1016/j.compag.2023.108324">DOI</a></div>
+        </li>
+        <li>
+          <span class="fecha">2021</span>
+          <div>
+            <h3>Automatic design of quantum feature maps</h3>
+            <p><strong>Sergio Altares-López</strong>, Angela Ribeiro, Juan José García-Ripoll. <em>Quantum Science and Technology, 6(4), 045015</em>.</p>
+          </div>
+          <div class="ver"><a href="https://doi.org/10.1088/2058-9565/ac1ab1">DOI</a></div>
+        </li>
+      </ul>
+      <h3 class="grupo">Preprints and doctoral thesis</h3>
+      <ul class="lista">
+        <li>
+          <span class="fecha">2026</span>
+          <div>
+            <h3>On the effects of emulated quantum layers on CNN performance and explainability for OCT and dementia imaging</h3>
+            <p>Guillermo Rubiños Rodríguez, Martín Ottavianelli, Mateo Alonso, Gonzalo Blázquez Gil, Boris-Stephan Rauchmann, Pablo Díez-Valle, <strong>Sergio Altares-López</strong>. <em>arXiv:2607.21186</em>.</p>
+          </div>
+          <div class="ver"><a href="https://arxiv.org/abs/2607.21186">arXiv</a></div>
+        </li>
+        <li>
+          <span class="fecha">2025</span>
+          <div>
+            <h3>Artificial intelligence applications for dementia: A systematic review for clinical research</h3>
+            <p><strong>Sergio Altares-López</strong>, Boris-Stephan Rauchmann. <em>medRxiv</em>.</p>
+          </div>
+          <div class="ver"><a href="https://doi.org/10.1101/2025.08.22.25333992">DOI</a></div>
+        </li>
+        <li>
+          <span class="fecha">2025</span>
+          <div>
+            <h3>Automatic Generation of Optimized Quantum Circuits for Real-world Machine Learning Applications</h3>
+            <p><strong>Sergio Altares-López</strong>. <em>Doctoral thesis, Universidad Politécnica de Madrid</em>.</p>
+          </div>
+          <div class="ver"><a href="https://doi.org/10.20868/UPM.thesis.88738">DOI</a></div>
+        </li>
+        <li>
+          <span class="fecha">2024</span>
+          <div>
+            <h3>Qualitative and quantitative analysis of student’s perceptions in the use of generative AI in educational environments</h3>
+            <p><strong>Sergio Altares-López</strong>, José M. Bengochea-Guevara, Carlos Ranz, Héctor Montes, Angela Ribeiro. <em>arXiv:2405.13487</em>.</p>
+          </div>
+          <div class="ver"><a href="https://arxiv.org/abs/2405.13487">arXiv</a></div>
+        </li>
+      </ul>
+      <p class="todas"><a href="https://scholar.google.com/citations?user=Kt-IncYAAAAJ">Full list on Google Scholar</a></p>
+    </div>
+  </section>
+
+  <section class="docencia" id="teaching">
+    <div class="ancho">
+      <h2>Teaching</h2>
+      <ul class="lista">
+        <li>
+          <span class="fecha">Current</span>
+          <div><h3>Cloud Infrastructures and Services</h3><p>Bachelor’s Degree in Data Science and Artificial Intelligence, Universidad Politécnica de Madrid</p></div>
+        </li>
+        <li>
+          <span class="fecha">Current</span>
+          <div><h3>Information Technology Audit and Control</h3><p>Bachelor’s Degree in Information Systems, Universidad Politécnica de Madrid</p></div>
         </li>
       </ul>
     </div>
   </section>
 
   <section class="ancho dos">
-    <div id="docencia">
-      <h2>Docencia</h2>
+    <div id="experience">
+      <h2>Experience</h2>
       <ul class="lista">
         <li>
-          <span class="fecha">[Periodo]</span>
-          <div><h3>[Asignatura]</h3><p>[Grado o máster, universidad]</p></div>
+          <span class="fecha">2026–present</span>
+          <div><h3>Assistant Professor</h3><p>Department of Computer Systems, Universidad Politécnica de Madrid</p></div>
+        </li>
+        <li>
+          <span class="fecha">2025–2026</span>
+          <div><h3>Postdoctoral Researcher</h3><p>LMU Klinikum, Munich, Germany</p></div>
+        </li>
+        <li>
+          <span class="fecha">2022–2024</span>
+          <div><h3>Predoctoral Researcher</h3><p>Centre for Automation and Robotics, Spanish National Research Council (CSIC-UPM)</p></div>
+        </li>
+        <li>
+          <span class="fecha">2019–2022</span>
+          <div><h3>Senior Data Scientist</h3><p>Deloitte</p></div>
         </li>
       </ul>
     </div>
-    <div id="formacion">
-      <h2>Formación</h2>
+    <div id="education">
+      <h2>Education</h2>
       <ul class="lista">
         <li>
-          <span class="fecha">[Años]</span>
-          <div><h3>[Título obtenido]</h3><p>[Universidad]</p></div>
+          <span class="fecha">2020–2025</span>
+          <div><h3>PhD in Automatic Control and Robotics</h3><p>Universidad Politécnica de Madrid</p></div>
+        </li>
+        <li>
+          <span class="fecha">2017–2018</span>
+          <div><h3>Master’s Degree in Business Analytics and Big Data</h3><p>Universidad de Alcalá</p></div>
+        </li>
+        <li>
+          <span class="fecha">2012–2017</span>
+          <div><h3>Bachelor’s Degree in Agricultural Engineering</h3><p>Universidad Politécnica de Madrid</p></div>
         </li>
       </ul>
     </div>
   </section>
 </main>
 
-<footer class="contacto" id="contacto">
+<footer class="contacto" id="contact">
   <div class="ancho">
-    <h2>Contacto</h2>
-    <a href="mailto:correo@example.com">correo@example.com</a>
-    <p>[Tu nombre]. Última actualización: [mes y año].</p>
+    <h2>Contact</h2>
+    <a href="mailto:s.altaresl@upm.es">s.altaresl@upm.es</a>
+    <p>Office 4218, Escuela Técnica Superior de Ingeniería de Sistemas Informáticos, Universidad Politécnica de Madrid</p>
+    <p class="pie">Sergio Altares-López. Last updated: December 2026.</p>
   </div>
 </footer>
 
