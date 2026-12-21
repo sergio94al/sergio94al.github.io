@@ -48,19 +48,17 @@
 
   /* Menú */
   .menu { position: sticky; top: 0; z-index: 2; background: var(--marca); color: var(--sobre-marca); }
-  .menu .ancho { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; min-height: 4rem; }
+  .menu .ancho { display: flex; align-items: center; min-height: 4rem; }
   .menu a { color: inherit; text-decoration: none; white-space: nowrap; }
   .menu a:hover { text-decoration: underline; }
-  .menu .nombre { font-weight: 650; }
   .menu ul { display: flex; gap: 1.75rem; }
 
   /* Portada */
   .portada { background: var(--marca); color: var(--sobre-marca); }
-  .portada .ancho { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 4rem; align-items: end; padding-top: 3rem; }
-  .portada .texto { padding-bottom: 4.5rem; }
-  h1 { font-size: clamp(2.7rem, 6.6vw, 5.4rem); line-height: .98; letter-spacing: -.03em; font-weight: 650; text-wrap: balance; }
-  .cargo { margin-top: 1.5rem; font-size: 1.2rem; }
-  .lema { margin-top: 1.25rem; font-size: 1.2rem; line-height: 1.5; max-width: 34ch; }
+  .portada .ancho { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 4rem; align-items: center; padding-block: 3rem 4rem; }
+  h1 { font-size: clamp(2.1rem, 4vw, 3.1rem); line-height: 1.1; letter-spacing: -.015em; font-weight: 600; text-wrap: balance; }
+  .cargo { margin-top: 1.25rem; font-size: 1.1rem; }
+  .lema { margin-top: 1.25rem; font-size: 1.1rem; line-height: 1.5; max-width: 52ch; }
   .enlaces { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
   .enlaces a { display: block; padding: .55rem 1.1rem; border: 1.5px solid currentColor; border-radius: .4rem; color: inherit; text-decoration: none; font-weight: 550; }
   .enlaces a:hover, .enlaces .principal { background: var(--sobre-marca); color: var(--marca); border-color: var(--sobre-marca); }
@@ -71,7 +69,7 @@
   .retrato { aspect-ratio: 4 / 5; background: #0072ce; color: #c4e9fa; }
 
   section { padding: 5.5rem 0; }
-  h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.02em; font-weight: 650; margin-bottom: 2.5rem; }
+  h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -.01em; font-weight: 600; margin-bottom: 2rem; }
   h3 { font-size: 1.35rem; line-height: 1.25; font-weight: 600; text-wrap: balance; }
 
   .sobre p { font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.45; max-width: 46ch; }
@@ -94,7 +92,7 @@
   .lista .ver { display: flex; gap: 1rem; }
   .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; padding-top: 0; }
   .dos .lista li { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; }
-  .dos h2 { font-size: 1.9rem; margin-bottom: 1.5rem; }
+  .dos h2 { margin-bottom: 1.5rem; }
 
   .contacto { background: var(--marca); color: var(--sobre-marca); padding: 4.5rem 0 2.5rem; }
   .contacto h2 { margin-bottom: 1rem; }
@@ -104,17 +102,15 @@
   .grupo { margin: 3.5rem 0 1.25rem; color: var(--enlace); }
   h2 + .grupo { margin-top: 0; }
   .lista strong { color: var(--texto); font-weight: 600; }
-  #publications .lista h3, #conferences .lista h3 { font-size: 1.2rem; max-width: 46rem; }
-  #publications .lista p, #conferences .lista p { max-width: 46rem; }
+  #publications .lista h3, #conferences .lista h3, #outreach .lista h3 { font-size: 1.2rem; max-width: 46rem; }
+  #publications .lista p, #conferences .lista p, #outreach .lista p { max-width: 46rem; }
   .todas { margin-top: 2rem; }
   .docencia, .seguida { padding-top: 0; }
 
   @media (max-width: 50rem) {
     .ancho { width: calc(100% - 2.5rem); }
-    .menu .nombre { display: none; }
     .menu ul { overflow-x: auto; padding: .5rem 0; gap: 1.4rem; }
-    .portada .ancho { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 2rem; }
-    .portada .texto { padding-bottom: 2.5rem; }
+    .portada .ancho { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-top: 2rem; }
     .retrato { aspect-ratio: 1; }
     section { padding: 4rem 0; }
     .proyectos, .destacado, .dos { grid-template-columns: minmax(0, 1fr); }
@@ -130,12 +126,12 @@
 
 <nav class="menu" aria-label="Sections">
   <div class="ancho">
-    <a class="nombre" href="#home">Sergio Altares-López</a>
     <ul>
       <li><a href="#news">News</a></li>
       <li><a href="#research">Research</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#conferences">Conferences</a></li>
+      <li><a href="#outreach">Outreach</a></li>
       <li><a href="#teaching">Teaching</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -148,7 +144,7 @@
     <div class="texto">
       <h1>Sergio Altares-López</h1>
       <p class="cargo"><strong>Assistant Professor, PhD</strong><br>Department of Computer Systems<br>Escuela Técnica Superior de Ingeniería de Sistemas Informáticos (ETSISI)<br>Universidad Politécnica de Madrid (UPM)</p>
-      <p class="lema">Developing artificial intelligence and quantum-inspired algorithms for real problems in health and agriculture.</p>
+      <p class="lema">I develop artificial intelligence and quantum-inspired algorithms for real problems in health and agriculture.</p>
       <ul class="enlaces">
         <li><a class="principal" href="mailto:s.altaresl@upm.es">Email me</a></li>
         <li><a href="https://scholar.google.com/citations?user=Kt-IncYAAAAJ">Google Scholar</a></li>
@@ -170,7 +166,7 @@
     <div class="ancho">
       <h2>About me</h2>
       <p>I am an Assistant Professor at Universidad Politécnica de Madrid. My multidisciplinary research combines machine learning, evolutionary optimization and quantum-inspired computing to address problems in health, agriculture and other fields.</p>
-<p>My background spans engineering, data science and robotics. I hold a PhD in Automatic Control and Robotics from Universidad Politécnica de Madrid, with a thesis on the automatic generation of optimized quantum circuits for machine learning. Before joining the Department of Computer Systems, I was a postdoctoral researcher at LMU Klinikum in Munich, applying artificial intelligence to dementia research in a clinical environment. Earlier, I did my doctoral research at the Centre for Automation and Robotics (CSIC-UPM) and worked in industry as a data scientist. This path has led me to work with physicists, clinicians and engineers, and I welcome collaborations across disciplines.</p>
+      <p>My background spans engineering, data science and robotics. I hold a PhD in Automatic Control and Robotics from Universidad Politécnica de Madrid, with a thesis on the automatic generation of optimized quantum circuits for machine learning. Before joining the Department of Computer Systems, I was a postdoctoral researcher at LMU Klinikum in Munich, applying artificial intelligence to dementia research in a clinical environment. Earlier, I did my doctoral research at the Centre for Automation and Robotics (CSIC-UPM) and worked in industry as a data scientist. This path has led me to work with physicists, clinicians and engineers, and I welcome collaborations across disciplines.</p>
     </div>
   </section>
 
@@ -216,7 +212,7 @@
         <article class="proyecto destacado">
           <figure class="foto"><img src="investigacion-1.jpg" alt="Illustration of many candidate quantum circuits with a simpler one highlighted at the center"></figure>
           <div>
-            <h3>Quantum-inspired machine learning</h3>
+            <h3>Quantum machine learning and applications</h3>
             <p>Quantum machine learning (QML) and quantum-inspired algorithms, from automatic circuit design to real-world applications in classification, image segmentation and prediction.</p>
           </div>
         </article>
@@ -334,6 +330,13 @@
       <ul class="lista">
         <!-- CONGRESOS: copia desde <li> hasta </li> para añadir otro -->
         <li>
+          <span class="fecha">2025</span>
+          <div>
+            <h3>Quantum Computing and its AI Applications</h3>
+            <p><strong>Sergio Altares-López</strong>. <em>Invited seminar, Master of Science in Signal Theory and Communications, ETSI Telecomunicación, Universidad Politécnica de Madrid, 10 March 2025</em>.</p>
+          </div>
+        </li>
+        <li>
           <span class="fecha">2024</span>
           <div>
             <h3>Automatic Generation of Optimized Quantum Circuits for Real-world Machine Learning Applications</h3>
@@ -369,6 +372,23 @@
     </div>
   </section>
 
+  <section class="seguida" id="outreach">
+    <div class="ancho">
+      <h2>Books and outreach</h2>
+      <ul class="lista">
+        <li>
+          <span class="fecha">2025</span>
+          <div>
+            <h3>Tecnoaventuras. Historias tecnológicas que desafían la imaginación</h3>
+            <p><strong>Sergio Altares-López</strong>, Alberto R. Rodríguez Iglesias. <em>Instituto Calasanz de Ciencias de la Educación (ICCE), ISBN 978-84-7278-654-7</em>.</p>
+            <p>Short stories that introduce young readers to emerging technologies.</p>
+          </div>
+          <div class="ver"><a href="https://www.icce.es/producto/tecnoaventuras-historias-tecnologicas-que-desafian-la-imaginacion/">Book</a></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <section class="docencia" id="teaching">
     <div class="ancho">
       <h2>Teaching</h2>
@@ -380,6 +400,26 @@
         <li>
           <span class="fecha">Current</span>
           <div><h3>Information Technology Audit and Control</h3><p>Bachelor’s Degree in Information Systems, Universidad Politécnica de Madrid</p></div>
+        </li>
+        <li>
+          <span class="fecha">2025, 2026</span>
+          <div><h3>Functional Magnetic Resonance Imaging: Theory, Design, and Analysis</h3><p>Lectures in the Master of Science in Neuro-Cognitive Psychology, Ludwig-Maximilians-Universität München, Germany</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seguida" id="service">
+    <div class="ancho">
+      <h2>Professional service</h2>
+      <ul class="lista">
+        <li>
+          <span class="fecha">Current</span>
+          <div>
+            <h3>Member of the Governing Board</h3>
+            <p>Colegio Oficial de Ingenieros Técnicos Agrícolas de Centro, the professional association of agricultural engineers in central Spain</p>
+          </div>
+          <div class="ver"><a href="https://www.agricolascentro.org/colegio">Website</a></div>
         </li>
       </ul>
     </div>
