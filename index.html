@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sergio Altares-López, PhD | Universidad Politécnica de Madrid</title>
-<meta name="description" content="Sergio Altares-López, Assistant Professor at Universidad Politécnica de Madrid. Artificial intelligence, quantum-inspired algorithms and machine learning applications.">
+<meta name="description" content="Sergio Altares-López, Assistant Professor at Universidad Politécnica de Madrid. Artificial intelligence, quantum-inspired algorithms and machine learning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap" rel="stylesheet">
@@ -104,10 +104,10 @@
   .grupo { margin: 3.5rem 0 1.25rem; color: var(--enlace); }
   h2 + .grupo { margin-top: 0; }
   .lista strong { color: var(--texto); font-weight: 600; }
-  #publications .lista h3 { font-size: 1.2rem; max-width: 46rem; }
-  #publications .lista p { max-width: 46rem; }
+  #publications .lista h3, #conferences .lista h3 { font-size: 1.2rem; max-width: 46rem; }
+  #publications .lista p, #conferences .lista p { max-width: 46rem; }
   .todas { margin-top: 2rem; }
-  .docencia { padding-top: 0; }
+  .docencia, .seguida { padding-top: 0; }
 
   @media (max-width: 50rem) {
     .ancho { width: calc(100% - 2.5rem); }
@@ -120,7 +120,7 @@
     .proyectos, .destacado, .dos { grid-template-columns: minmax(0, 1fr); }
     .proyectos { gap: 3rem; }
     .destacado { gap: 1.25rem; }
-    .dos { padding-top: 0; }
+    .dos, .docencia, .seguida { padding-top: 0; }
     .lista li, .dos .lista li { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -132,8 +132,10 @@
   <div class="ancho">
     <a class="nombre" href="#home">Sergio Altares-López</a>
     <ul>
+      <li><a href="#news">News</a></li>
       <li><a href="#research">Research</a></li>
       <li><a href="#publications">Publications</a></li>
+      <li><a href="#conferences">Conferences</a></li>
       <li><a href="#teaching">Teaching</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -172,26 +174,59 @@
     </div>
   </section>
 
+  <section class="seguida" id="news">
+    <div class="ancho">
+      <h2>News</h2>
+      <ul class="lista">
+        <!-- NOTICIAS: copia desde <li> hasta </li> y pon la más reciente arriba -->
+        <li>
+          <span class="fecha">Dec 2026</span>
+          <div>
+            <h3>New article in Scientific Reports</h3>
+            <p>Our work on staging dementia severity by combining structural MRI with clinical data is now published.</p>
+          </div>
+          <div class="ver"><a href="https://doi.org/10.1038/s41598-026-82857-0">Read</a></div>
+        </li>
+        <li>
+          <span class="fecha">Nov 2026</span>
+          <div>
+            <h3>New article in Quantum Machine Intelligence</h3>
+            <p>We generate hybrid quantum-classical neural networks automatically to predict crop yield from satellite images.</p>
+          </div>
+          <div class="ver"><a href="https://doi.org/10.1007/s42484-026-00468-4">Read</a></div>
+        </li>
+        <li>
+          <span class="fecha">Sep 2026</span>
+          <div>
+            <h3>Joined Universidad Politécnica de Madrid</h3>
+            <p>I started as Assistant Professor in the Department of Computer Systems.</p>
+          </div>
+          <div class="ver"><a href="https://www.etsisi.upm.es/sistemas-informaticos/">Department</a></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <section class="investigacion" id="research">
     <div class="ancho">
       <h2>Research</h2>
-      <!-- FOTOS: súbelas como investigacion-1.jpg, investigacion-2.jpg e investigacion-3.jpg
-           (mejor horizontales). En alt="" describe en inglés lo que se ve en cada una. -->
+      <!-- IMÁGENES: investigacion-1.jpg, investigacion-2.jpg e investigacion-3.jpg
+           Si las cambias, describe en inglés en alt="" lo que se ve en cada una. -->
       <div class="proyectos">
         <article class="proyecto destacado">
-          <figure class="foto"><img src="investigacion-1.jpg" alt=""></figure>
+          <figure class="foto"><img src="investigacion-1.jpg" alt="Illustration of many candidate quantum circuits with a simpler one highlighted at the center"></figure>
           <div>
             <h3>Quantum-inspired machine learning</h3>
             <p>Designing a good quantum circuit by hand is difficult. I use multi-objective genetic algorithms to generate circuits automatically, seeking models that are accurate and as simple as possible.</p>
           </div>
         </article>
         <article class="proyecto">
-          <figure class="foto"><img src="investigacion-2.jpg" alt=""></figure>
+          <figure class="foto"><img src="investigacion-2.jpg" alt="Illustration of a brain cross-section with two regions highlighted"></figure>
           <h3>Artificial intelligence for medical imaging</h3>
           <p>Models that combine brain MRI with clinical data to stage dementia severity, together with explainability methods that show which regions of an image a neural network relies on.</p>
         </article>
         <article class="proyecto">
-          <figure class="foto"><img src="investigacion-3.jpg" alt=""></figure>
+          <figure class="foto"><img src="investigacion-3.jpg" alt="Illustration of farmland seen from above, with some plots shown as pixelated data maps"></figure>
           <h3>Precision agriculture</h3>
           <p>Crop yield prediction from satellite image sequences, and synthetic images from generative models to train weed detection systems.</p>
         </article>
@@ -290,6 +325,47 @@
         </li>
       </ul>
       <p class="todas"><a href="https://scholar.google.com/citations?user=Kt-IncYAAAAJ">Full list on Google Scholar</a></p>
+    </div>
+  </section>
+
+  <section class="seguida" id="conferences">
+    <div class="ancho">
+      <h2>Conferences and talks</h2>
+      <ul class="lista">
+        <!-- CONGRESOS: copia desde <li> hasta </li> para añadir otro -->
+        <li>
+          <span class="fecha">2024</span>
+          <div>
+            <h3>Automatic Generation of Optimized Quantum Circuits for Real-world Machine Learning Applications</h3>
+            <p><strong>Sergio Altares-López</strong>. <em>Seminar talk, IFISC (UIB-CSIC), 21 November 2024</em>.</p>
+          </div>
+          <div class="ver"><a href="https://ifisc.uib-csic.es/es/events/seminars/automatic-generation-of-optimized-quantum-circuits/">Event</a></div>
+        </li>
+        <li>
+          <span class="fecha">2023</span>
+          <div>
+            <h3>Robótica cuántica. Elementos principales</h3>
+            <p><strong>Sergio Altares-López</strong>, Juan José García-Ripoll, Angela Ribeiro. <em>Jornadas Nacionales de Robótica y Bioingeniería, Madrid, Spain</em>.</p>
+          </div>
+          <div class="ver"><a href="https://digital.csic.es/handle/10261/355900">Paper</a></div>
+        </li>
+        <li>
+          <span class="fecha">2019</span>
+          <div>
+            <h3>Electrónica y automática de bajo coste aplicada al huerto urbano</h3>
+            <p><strong>Sergio Altares-López</strong>, Samuel Barrado Aguirre, Máximo Loizu Cisquella, Bernardo Tabuenca Archilla, Vicente García Alcántara, José Manuel Rubio Caro, Carlos Gilarranz Casado. <em>X Congreso Ibérico de Agroingeniería, Huesca, Spain</em>.</p>
+          </div>
+          <div class="ver"><a href="https://zaguan.unizar.es/record/84446?ln=en">Paper</a></div>
+        </li>
+        <li>
+          <span class="fecha">2019</span>
+          <div>
+            <h3>Supervised learning methods application to sentiment analysis</h3>
+            <p><strong>Sergio Altares-López</strong>, Juan J. Cuadrado-Gallego. <em>23rd International Database Applications &amp; Engineering Symposium (IDEAS), Athens, Greece</em>.</p>
+          </div>
+          <div class="ver"><a href="https://doi.org/10.1145/3331076.3331086">DOI</a></div>
+        </li>
+      </ul>
     </div>
   </section>
 
