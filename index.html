@@ -100,16 +100,16 @@
   .dos .lista li { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; }
   .dos h2 { margin-bottom: 1.5rem; }
 
-  /* Pie y logos */
+  /* Pie y logos: el tamaño de los logos se cambia en height */
   .contacto { background: var(--marca); color: var(--sobre-marca); padding: 4.5rem 0 2.5rem; }
   .contacto .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2.5rem 4rem; }
   .contacto h2 { margin-bottom: 1rem; }
   .contacto a { color: inherit; font-size: clamp(1.2rem, 3vw, 1.8rem); }
   .contacto p { margin-top: 1rem; }
   .contacto .pie { flex-basis: 100%; margin-top: 0; font-size: .95rem; }
-  .logos { display: flex; flex-wrap: wrap; gap: 1rem; }
-  .logos a { display: flex; align-items: center; padding: .9rem 1.2rem; background: #ffffff; border-radius: .4rem; }
-  .logos img { display: block; height: 3.75rem; width: auto; max-width: 100%; }
+  .logos { display: flex; align-items: center; gap: 2rem; }
+  .logos a { display: block; }
+  .logos img { display: block; width: auto; height: 8.5rem; }
 
   .grupo { margin: 3.5rem 0 1.25rem; color: var(--enlace); }
   h2 + .grupo { margin-top: 0; }
@@ -128,6 +128,8 @@
     .js #conferences, .js #teaching, .js [data-page="experience"].dos { padding-top: 4rem; }
     .portada .ancho { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-top: 2rem; }
     .retrato { aspect-ratio: 1; }
+    .logos { gap: 1.25rem; }
+    .logos img { height: 6.25rem; }
     section { padding: 4rem 0; }
     .proyectos, .dos { grid-template-columns: minmax(0, 1fr); }
     .proyectos { gap: 3rem; }
@@ -535,10 +537,10 @@
       <a href="mailto:s.altaresl@upm.es">s.altaresl@upm.es</a>
       <p>Escuela Técnica Superior de Ingeniería de Sistemas Informáticos<br>Universidad Politécnica de Madrid</p>
     </div>
-    <!-- LOGOS: sube los archivos oficiales como logo-upm.png y logo-etsisi.png -->
+    <!-- LOGOS: sube los archivos oficiales como logo-upm-blanco.png y logo-etsisi-blanco.png -->
     <div class="logos">
-      <a href="https://www.upm.es/"><img src="logo-upm.png" alt="Universidad Politécnica de Madrid" onerror="this.parentElement.remove()"></a>
-      <a href="https://www.etsisi.upm.es/"><img src="logo-etsisi.png" alt="ETSISI" onerror="this.parentElement.remove()"></a>
+      <a href="https://www.upm.es/"><img src="logo-upm-blanco.png" alt="Universidad Politécnica de Madrid" onerror="this.parentElement.remove()"></a>
+      <a href="https://www.etsisi.upm.es/"><img src="logo-etsisi-blanco.png" alt="ETSISI" onerror="this.parentElement.remove()"></a>
     </div>
     <p class="pie">Last updated: December 2026.</p>
   </div>
