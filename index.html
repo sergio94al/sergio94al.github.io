@@ -95,6 +95,15 @@
   .proyecto .foto { aspect-ratio: 3 / 2; margin-bottom: 1.25rem; }
   .proyecto p { margin-top: .5rem; color: var(--suave); max-width: 58ch; }
 
+  /* Proyectos: uno destacado arriba y el resto en dos columnas */
+  .proyecto strong { color: var(--texto); font-weight: 600; }
+  .proyecto .fecha { margin: 0 0 .25rem; }
+  .destacado { margin-bottom: 4rem; }
+  .destacado .foto { aspect-ratio: 7 / 2; }
+  .destacado h3 { font-size: clamp(1.35rem, 2.4vw, 1.7rem); max-width: 42rem; }
+  .eeg { background: var(--marca); color: #a9bde6; }
+  .pareja { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2rem; }
+
   /* Listas */
   .lista li { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; gap: .5rem 2rem; padding: 1.5rem 0; border-top: 1px solid var(--linea); }
   .fecha { color: var(--suave); font-variant-numeric: tabular-nums; line-height: 1.7; }
@@ -119,7 +128,7 @@
   h2 + .grupo { margin-top: 0; }
   .lista strong { color: var(--texto); font-weight: 600; }
   #publications .lista h3, #conferences .lista h3, #outreach .lista h3 { font-size: 1.2rem; max-width: 46rem; }
-  #publications .lista p, #conferences .lista p, #outreach .lista p, #projects .lista p { max-width: 46rem; }
+  #publications .lista p, #conferences .lista p, #outreach .lista p { max-width: 46rem; }
   .todas { margin-top: 2rem; }
   .docencia, .seguida { padding-top: 0; }
 
@@ -137,6 +146,7 @@
     section { padding: 4rem 0; }
     .proyectos, .dos, .sobre .ancho { grid-template-columns: minmax(0, 1fr); }
     .proyectos { gap: 3rem; }
+    .destacado .foto { aspect-ratio: 3 / 2; }
     .dos, .docencia, .seguida { padding-top: 0; }
     .lista li, .dos .lista li { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
   }
@@ -152,6 +162,7 @@
     <ul>
       <li><a href="#home">Home</a></li>
       <li><a href="#publications">Publications</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#conferences">Talks and outreach</a></li>
       <li><a href="#teaching">Teaching</a></li>
       <li><a href="#experience">Experience</a></li>
@@ -557,38 +568,36 @@
     </div>
   </section>
 
-  <section class="seguida" id="projects" data-page="experience">
+  <section id="projects" data-page="projects">
     <div class="ancho">
       <h2>Research projects</h2>
-      <ul class="lista">
-        <!-- PROYECTOS: copia desde <li> hasta </li> para añadir otro -->
-        <li>
-          <span class="fecha">2026</span>
-          <div>
-            <h3>EEG Evaluation of Brain Activity After Focused Ultrasound in Patients with Alzheimer’s Disease</h3>
-            <p>Funded by the Pesl Alzheimer Foundation (Pesl-Alzheimer-Stiftung), Munich.</p>
-            <p><strong>Principal Investigator</strong>, LMU Klinikum, Munich, Germany</p>
-          </div>
-        </li>
-        <li>
-          <span class="fecha">2025–2026</span>
-          <div>
-            <h3>ki-alz</h3>
-            <p>AI-based platform for optimized Alzheimer’s diagnosis, treatment and monitoring. Funded by the German Federal Ministry of Research, Technology and Space (BMFTR), GO-Bio initial programme.</p>
-            <p><strong>Postdoctoral Researcher<strong>, LMU Klinikum, Munich, Germany</p>
-          </div>
-          <div class="ver"><a href="https://www.go-bio.de/gobio/de/gefoerderte-projekte/gobio-initial/_documents/ki_alz.html">Project</a></div>
-        </li>
-        <li>
-          <span class="fecha">2022–2024</span>
-          <div>
-            <h3>AgrarIA</h3>
-            <p>Artificial intelligence applied to the agricultural production value chain 2050 (MIA.2021.M01.0004). Funded by the Spanish Ministry for Digital Transformation, R&amp;D Missions in Artificial Intelligence programme.</p>
-            <p<strong>>Predoctoral Researcher<strong>, Centre for Automation and Robotics (CSIC-UPM), Spain</p>
-          </div>
-          <div class="ver"><a href="https://agraria.tech/">Project</a></div>
-        </li>
-      </ul>
+      <article class="proyecto destacado">
+        <!-- Las señales EEG se dibujan solas. Para usar una foto, cambia esta línea por <figure class="foto"><img src="proyecto.jpg" alt="..."></figure> -->
+        <figure class="foto eeg" role="img" aria-label="Illustration of multichannel EEG signals"></figure>
+        <p class="fecha">2026</p>
+        <h3>EEG Evaluation of Brain Activity After Focused Ultrasound in Patients with Alzheimer’s Disease</h3>
+        <p>Funded by the Pesl Alzheimer Foundation (Pesl-Alzheimer-Stiftung), Munich.</p>
+        <p><strong>Principal Investigator</strong>, LMU Klinikum, Munich, Germany</p>
+      </article>
+      <div class="proyectos pareja">
+        <!-- PROYECTOS: copia desde <article> hasta </article> para añadir otro -->
+        <article class="proyecto">
+          <figure class="foto"><img src="investigacion-2.jpg.jpg" alt="Illustration of a brain surrounded by MRI scans and neural networks"></figure>
+          <p class="fecha">2025–2026</p>
+          <h3>ki-alz</h3>
+          <p>AI-based platform for optimized Alzheimer’s diagnosis, treatment and monitoring. Funded by the German Federal Ministry of Research, Technology and Space (BMFTR), GO-Bio initial programme.</p>
+          <p><strong>Postdoctoral Researcher</strong>, LMU Klinikum, Munich, Germany</p>
+          <p><a href="https://www.go-bio.de/gobio/de/gefoerderte-projekte/gobio-initial/_documents/ki_alz.html">Project website</a></p>
+        </article>
+        <article class="proyecto">
+          <figure class="foto"><img src="investigacion-3.jpg.jpg" alt="Illustration of farmland monitored by satellite and drone with data maps"></figure>
+          <p class="fecha">2022–2024</p>
+          <h3>AgrarIA</h3>
+          <p>Artificial intelligence applied to the agricultural production value chain 2050 (MIA.2021.M01.0004). Funded by the Spanish Ministry for Digital Transformation, R&amp;D Missions in Artificial Intelligence programme.</p>
+          <p><strong>Predoctoral Researcher</strong>, Centre for Automation and Robotics (CSIC-UPM), Spain</p>
+          <p><a href="https://agraria.tech/">Project website</a></p>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -646,6 +655,22 @@
   document.querySelectorAll(".foto img").forEach((img, n) => {
     if (img.complete && !img.naturalWidth) dibujar(img, n);
     else img.addEventListener("error", () => dibujar(img, n));
+  });
+
+  // Dibuja las señales EEG del proyecto destacado.
+  document.querySelectorAll(".eeg").forEach(caja => {
+    let canales = "";
+    for (let c = 0; c < 9; c++) {
+      const puntos = [];
+      for (let x = 0; x <= 1400; x += 3) {
+        const ritmo = Math.sin(x * .19 + c * 1.3) * (6 + 6 * Math.sin(x * .011 + c * .7));
+        const lento = Math.sin(x * .031 + c * 2.1) * 5 + Math.sin(x * .083 + c * 3.7) * 3;
+        const rapido = Math.sin(x * .61 + c * 5) * 1.6 + Math.sin(x * .97 + c * c) * 1.2;
+        puntos.push(x + "," + (40 + c * 40 + ritmo + lento + rapido).toFixed(1));
+      }
+      canales += '<polyline points="' + puntos.join(" ") + '" opacity="' + (c % 3 === 1 ? 1 : .5) + '"/>';
+    }
+    caja.innerHTML = '<svg viewBox="0 0 1400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">' + canales + "</svg>";
   });
 
   // Páginas: muestra solo la que corresponde al enlace pulsado.
