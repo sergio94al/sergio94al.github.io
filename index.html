@@ -82,7 +82,11 @@
   h3 { font-size: 1.35rem; line-height: 1.25; font-weight: 600; text-wrap: balance; }
 
   .sobre p { font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.45; max-width: 46ch; }
+  .sobre .ancho { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 4rem; }
   .sobre p + p { margin-top: 1.25rem; font-size: 1.0625rem; line-height: 1.6; max-width: 65ch; color: var(--suave); }
+  .sobre .colabora p { font-size: 1.0625rem; line-height: 1.6; color: var(--suave); }
+  .colabora ul { margin-top: 1rem; }
+  .colabora li { padding: .5rem 0; border-top: 1px solid var(--linea); }
 
   /* Investigación */
   .investigacion { background: var(--tinte); }
@@ -131,7 +135,7 @@
     .logos { gap: 1.25rem; }
     .logos img { height: min(6.5rem, 25vw); }
     section { padding: 4rem 0; }
-    .proyectos, .dos { grid-template-columns: minmax(0, 1fr); }
+    .proyectos, .dos, .sobre .ancho { grid-template-columns: minmax(0, 1fr); }
     .proyectos { gap: 3rem; }
     .dos, .docencia, .seguida { padding-top: 0; }
     .lista li, .dos .lista li { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
@@ -162,7 +166,7 @@
     <div class="texto">
       <h1>Sergio Altares-López</h1>
       <p class="cargo"><strong>Assistant Professor, PhD</strong><br>Department of Computer Systems<br>Escuela Técnica Superior de Ingeniería de Sistemas Informáticos (ETSISI)<br>Universidad Politécnica de Madrid (UPM)</p>
-      <p class="lema">Developing artificial intelligence and quantum-inspired algorithms for real-world problems across disciplines.</p>
+      <p class="lema">Multidisciplinary research in artificial intelligence and quantum computing, connecting medicine, agriculture and industry.</p>
       <ul class="enlaces">
         <li><a class="principal" href="mailto:s.altaresl@upm.es">Email me</a></li>
         <li><a href="https://scholar.google.com/citations?user=Kt-IncYAAAAJ">Google Scholar</a></li>
@@ -179,9 +183,21 @@
 <main>
   <section class="sobre" id="about" data-page="home">
     <div class="ancho">
-      <h2>About me</h2>
-      <p>Specializing in artificial intelligence and quantum computing, with an emphasis on their application to real-world problems.</p>
-      <p>Research spanning multiple fields, developing artificial intelligence methods, both classical and quantum, and applying them wherever they can make a difference, from medicine and agriculture to industry. Always open to national and international collaborations, including research projects, joint publications, student supervision and partnerships with companies.</p>
+      <div>
+        <h2>About me</h2>
+        <p>Artificial intelligence and quantum computing across medicine, agriculture and industry.</p>
+        <p>Development of artificial intelligence methods, both classical and quantum, and their application to real-world problems in very different fields, from medical imaging to crop monitoring.</p>
+      </div>
+      <div class="colabora">
+        <h2>Collaborations</h2>
+        <p>Open to national and international proposals.</p>
+        <ul>
+          <li>Research projects</li>
+          <li>Joint publications</li>
+          <li>Student supervision</li>
+          <li>Partnerships with companies</li>
+        </ul>
+      </div>
     </div>
   </section>
 
