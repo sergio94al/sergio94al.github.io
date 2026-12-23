@@ -126,20 +126,10 @@
   .dos h2 { margin-bottom: 1.5rem; }
 
   /* Contacto */
-  .contacto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 4rem; align-items: start; }
+  .contacto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 4rem; align-items: center; }
+  .contacto img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .4rem; }
   .contacto .direccion { font-size: clamp(1.2rem, 3vw, 1.8rem); }
   .contacto p { margin-top: 1rem; color: var(--suave); }
-  .formulario { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-  .formulario label { display: grid; gap: .35rem; font-weight: 550; }
-  .formulario .largo, .formulario p { grid-column: 1 / -1; }
-  .formulario input, .formulario textarea { width: 100%; padding: .6rem .75rem; border: 1.5px solid var(--suave); border-radius: .4rem; background: transparent; color: inherit; font: inherit; font-weight: 400; }
-  .formulario textarea { resize: vertical; }
-  .formulario input:focus, .formulario textarea:focus { outline: 2px solid var(--enlace); outline-offset: 1px; }
-  .formulario button { justify-self: start; padding: .6rem 1.2rem; border: 0; border-radius: .4rem; background: var(--enlace); color: var(--fondo); font: inherit; font-weight: 550; cursor: pointer; }
-  .formulario button:hover { text-decoration: underline; }
-  .formulario button:focus-visible { outline: 3px solid var(--enlace); outline-offset: 3px; }
-  .contacto .aviso { margin-top: 0; font-size: .85rem; }
-  .contacto .enviado { margin-top: 0; padding: .75rem 1rem; border-radius: .4rem; background: var(--tinte); color: var(--texto); font-weight: 550; }
 
   /* Pie y logos: el tamaño de los logos se cambia en height */
   .pie { background: var(--marca); color: var(--sobre-marca); padding: 2rem 0; }
@@ -180,7 +170,6 @@
   }
   @media (max-width: 30rem) {
     .enlaces { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
-    .formulario { grid-template-columns: minmax(0, 1fr); }
     .enlaces a { padding: .55rem .6rem; gap: .4rem; font-size: .9rem; white-space: nowrap; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -644,17 +633,8 @@
         <a class="direccion" href="mailto:s.altaresl@upm.es">s.altaresl@upm.es</a>
         <p>Department of Computer Systems<br>Escuela Técnica Superior de Ingeniería de Sistemas Informáticos<br>Universidad Politécnica de Madrid</p>
       </div>
-      <!-- FORMULARIO: lo reenvía FormSubmit al correo que aparece en action -->
-      <form class="formulario" action="https://formsubmit.co/s.altaresl@upm.es" method="POST">
-        <p class="enviado" role="status" hidden>Message sent. Thank you.</p>
-        <input type="hidden" name="_subject" value="New message from the website">
-        <input type="hidden" name="_next" value="https://sergio94al.github.io/?sent=1#contact">
-        <label>Name<input type="text" name="name" autocomplete="name" required></label>
-        <label>Email<input type="email" name="email" autocomplete="email" required></label>
-        <label class="largo">Message<textarea name="message" rows="6" required></textarea></label>
-        <button type="submit">Send message</button>
-        <p class="aviso">Messages are delivered through <a href="https://formsubmit.co/">FormSubmit</a>.</p>
-      </form>
+      <!-- DIBUJO DE LA ESCUELA: súbelo con el nombre contacto-etsisi.jpg -->
+      <img src="contacto-etsisi.jpg" alt="Illustration of the entrance path and gardens of the ETSISI building" onerror="this.remove()">
     </div>
   </section>
 </main>
@@ -715,8 +695,6 @@
     if (!destino || primero === bloque && (destino === bloque || id === "experience")) window.scrollTo({ top: 0, behavior: "instant" });
     else destino.scrollIntoView({ behavior: "instant" });
   }
-  // Aviso al volver después de enviar el formulario.
-  if (new URLSearchParams(location.search).has("sent")) document.querySelector(".enviado").hidden = false;
   window.addEventListener("hashchange", abrir);
   abrir();
 </script>
