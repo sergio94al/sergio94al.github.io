@@ -193,8 +193,8 @@
   .grupo { margin: 3.5rem 0 1.25rem; color: var(--enlace); }
   h2 + .grupo { margin-top: 0; }
   .lista strong { color: var(--texto); font-weight: 600; }
-  #publications .lista h3, #conferences .lista h3 { font-size: 1.2rem; max-width: 46rem; }
-  #publications .lista p, #conferences .lista p { max-width: 46rem; }
+  #publications .lista h3, #conferences .lista h3 { font-size: 1.2rem; max-width: 54rem; }
+  #publications .lista p, #conferences .lista p { max-width: 54rem; }
   /* Numera sola cada lista de publicaciones y de charlas, empezando en [1] */
   #publications .lista, #conferences .lista { counter-reset: articulo; }
   #publications .lista li, #conferences .lista li { counter-increment: articulo; }
@@ -204,10 +204,10 @@
 
   /* Texto justificado: solo en pantallas anchas, para que no queden huecos */
   @media (min-width: 66.01rem) {
-    .sobre p + p, .proyecto p, .lista p { text-align: justify; }
+    .sobre p + p, .proyecto p { text-align: justify; }
     .sobre p + p, .proyecto p { hyphens: auto; }
     .investigacion .proyecto p { max-width: none; }
-    .sobre .colabora p, .dos .lista p { text-align: start; hyphens: manual; }
+    .sobre .colabora p { text-align: start; hyphens: manual; }
   }
   @media (max-width: 66rem) {
     .menu .ancho { flex-wrap: wrap; row-gap: 0; padding: .5rem 0; }
