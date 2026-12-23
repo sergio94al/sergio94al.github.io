@@ -72,7 +72,8 @@
   h1 { font-size: clamp(2.1rem, 4vw, 3.1rem); line-height: 1.1; letter-spacing: -.015em; font-weight: 600; text-wrap: balance; }
   .cargo { margin-top: 1.25rem; font-size: 1.1rem; }
   .lema { margin-top: 1.25rem; font-size: 1.1rem; line-height: 1.5; max-width: 52ch; }
-  .enlaces { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+  .enlaces { display: grid; grid-template-columns: repeat(3, max-content); gap: .75rem; margin-top: 2rem; }
+  @media (max-width: 62rem) { .enlaces { grid-template-columns: repeat(2, max-content); } }
   .enlaces a { display: flex; align-items: center; gap: .5rem; padding: .55rem 1.1rem; border: 1.5px solid currentColor; border-radius: .4rem; color: inherit; text-decoration: none; font-weight: 550; }
   .enlaces i { font-size: 1.15em; line-height: 1; }
   .enlaces a:hover { background: var(--sobre-marca); color: var(--marca); border-color: var(--sobre-marca); }
@@ -156,6 +157,10 @@
     .destacado .foto { aspect-ratio: 3 / 2; }
     .dos, .docencia, .seguida { padding-top: 0; }
     .lista li, .dos .lista li { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  }
+  @media (max-width: 30rem) {
+    .enlaces { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+    .enlaces a { padding: .55rem .6rem; gap: .4rem; font-size: .9rem; white-space: nowrap; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
