@@ -118,6 +118,9 @@
   .fecha { color: var(--suave); font-variant-numeric: tabular-nums; line-height: 1.7; }
   .lista p { color: var(--suave); margin-top: .25rem; }
   .lista .ver { display: flex; gap: 1rem; }
+  .lista .con-foto { grid-template-columns: 7rem minmax(0, 1fr) auto auto; }
+  .mini { display: block; width: 10rem; aspect-ratio: 4 / 3; border-radius: .4rem; overflow: hidden; }
+  .mini img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; padding-top: 0; }
   .dos .lista li { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; }
   .dos h2 { margin-bottom: 1.5rem; }
@@ -141,6 +144,7 @@
   /* Pie y logos: el tamaño de los logos se cambia en height */
   .pie { background: var(--marca); color: var(--sobre-marca); padding: 2rem 0; }
   .pie .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 4rem; }
+  .pie p a { color: inherit; }
   .logos { display: flex; align-items: center; gap: 2rem; }
   .logos a { display: block; }
   .logos img { display: block; width: auto; height: 8.5rem; }
@@ -171,7 +175,8 @@
     .proyectos { gap: 3rem; }
     .destacado { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
     .dos, .docencia, .seguida { padding-top: 0; }
-    .lista li, .dos .lista li { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+    .lista li, .lista .con-foto, .dos .lista li { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+    .mini { width: 12rem; margin: .5rem 0; }
   }
   @media (max-width: 30rem) {
     .enlaces { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
@@ -270,7 +275,8 @@
     <div class="ancho">
       <h2>News</h2>
       <ul class="lista">
-        <!-- NOTICIAS: copia desde <li> hasta </li> y pon la más reciente arriba -->
+        <!-- NOTICIAS: copia desde <li> hasta </li> y pon la más reciente arriba.
+             CON FOTO: copia la de la feria del libro y cambia el nombre de la imagen (sale dos veces) y el alt -->
         <li>
           <span class="fecha">Dec 2026</span>
           <div>
@@ -294,6 +300,15 @@
             <p>Appointed Assistant Professor in the Department of Computer Systems.</p>
           </div>
           <div class="ver"><a href="https://www.etsisi.upm.es/sistemas-informaticos/">Department</a></div>
+        </li>
+        <li class="con-foto">
+          <span class="fecha">2025</span>
+          <div>
+            <h3>Book signing at the Madrid Book Fair</h3>
+            <p>Signing copies of Tecnoaventuras at the Feria del Libro de Madrid, held in El Retiro Park.</p>
+          </div>
+          <a class="mini" href="noticia-feria-libro.jpg"><img src="noticia-feria-libro.jpg" alt="Sergio Altares-López signing a book at the Madrid Book Fair" onerror="this.parentElement.remove()"></a>
+          <div class="ver"><a href="https://www.icce.es/producto/tecnoaventuras-historias-tecnologicas-que-desafian-la-imaginacion/">Book</a></div>
         </li>
         <li>
           <span class="fecha">Mar 2025</span>
@@ -670,7 +685,7 @@
 
 <footer class="pie">
   <div class="ancho">
-    <p>Escuela Técnica Superior de Ingeniería de Sistemas Informáticos<br>Universidad Politécnica de Madrid<br><small>Last updated: December 2026.</small></p>
+    <p><a href="mailto:s.altaresl@upm.es">s.altaresl@upm.es</a><br>Escuela Técnica Superior de Ingeniería de Sistemas Informáticos<br>Universidad Politécnica de Madrid<br><small>Last updated: December 2026.</small></p>
     <!-- LOGOS: sube los archivos oficiales como logo-upm-blanco.png y logo-etsisi-blanco.png -->
     <div class="logos">
       <a href="https://www.upm.es/"><img src="logo-upm-blanco.png" alt="Universidad Politécnica de Madrid" onerror="this.parentElement.remove()"></a>
