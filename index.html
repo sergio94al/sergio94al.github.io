@@ -199,6 +199,14 @@
   #publications .lista, #conferences .lista { counter-reset: articulo; }
   #publications .lista li, #conferences .lista li { counter-increment: articulo; }
   #publications .lista h3::before, #conferences .lista h3::before { content: "[" counter(articulo) "] "; color: var(--suave); font-weight: 400; }
+  /* El número va en su propia columna, entre el año y el título (en el móvil, delante del título) */
+  @media (min-width: 50.01rem) {
+    #publications .lista li, #conferences .lista li { grid-template-columns: 3rem 3rem minmax(0, 1fr) auto; column-gap: 1.5rem; }
+    #conferences .lista .con-foto { grid-template-columns: 3rem 3rem minmax(0, 1fr) auto auto; }
+    #publications .lista li::before, #conferences .lista li::before { content: "[" counter(articulo) "]"; order: -1; text-align: center; line-height: 1.7; color: var(--suave); }
+    #publications .fecha, #conferences .fecha { order: -2; }
+    #publications .lista h3::before, #conferences .lista h3::before { content: none; }
+  }
   .todas { margin-top: 2rem; }
   .docencia, .seguida { padding-top: 0; }
 
