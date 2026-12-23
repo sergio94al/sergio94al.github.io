@@ -153,6 +153,10 @@
   .lista strong { color: var(--texto); font-weight: 600; }
   #publications .lista h3, #conferences .lista h3 { font-size: 1.2rem; max-width: 46rem; }
   #publications .lista p, #conferences .lista p { max-width: 46rem; }
+  /* Numera sola cada lista de publicaciones y de charlas, empezando en [1] */
+  #publications .lista, #conferences .lista { counter-reset: articulo; }
+  #publications .lista li, #conferences .lista li { counter-increment: articulo; }
+  #publications .lista h3::before, #conferences .lista h3::before { content: "[" counter(articulo) "] "; color: var(--suave); font-weight: 400; }
   .todas { margin-top: 2rem; }
   .docencia, .seguida { padding-top: 0; }
 
@@ -577,7 +581,8 @@
       <ul class="lista">
         <li>
           <span class="fecha">2020–2025</span>
-          <div><h3>Ph.D. in Automatic Control and Robotics</h3><p>Universidad Politécnica de Madrid</p><p>Thesis <a href="https://doi.org/10.20868/UPM.thesis.88738">Automatic Generation of Optimized Quantum Circuits for Real-world Machine Learning Applications</a></p><p>Awarded <strong>Sobresaliente cum laude</strong> (highest distinction)</p></div>        </li>
+          <div><h3>Ph.D. in Automatic Control and Robotics</h3><p>Universidad Politécnica de Madrid</p><p>Thesis <a href="https://doi.org/10.20868/UPM.thesis.88738">Automatic Generation of Optimized Quantum Circuits for Real-world Machine Learning Applications</a></p><p>Awarded <strong>Sobresaliente cum laude</strong> (highest distinction)</p></div>
+        </li>
         <li>
           <span class="fecha">2017–2018</span>
           <div><h3>Master’s Degree in Business Analytics and Big Data</h3><p>Universidad de Alcalá</p></div>
