@@ -122,16 +122,28 @@
   .dos .lista li { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; }
   .dos h2 { margin-bottom: 1.5rem; }
 
+  /* Contacto */
+  .contacto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 4rem; align-items: start; }
+  .contacto .direccion { font-size: clamp(1.2rem, 3vw, 1.8rem); }
+  .contacto p { margin-top: 1rem; color: var(--suave); }
+  .formulario { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .formulario label { display: grid; gap: .35rem; font-weight: 550; }
+  .formulario .largo, .formulario p { grid-column: 1 / -1; }
+  .formulario input, .formulario textarea { width: 100%; padding: .6rem .75rem; border: 1.5px solid var(--suave); border-radius: .4rem; background: transparent; color: inherit; font: inherit; font-weight: 400; }
+  .formulario textarea { resize: vertical; }
+  .formulario input:focus, .formulario textarea:focus { outline: 2px solid var(--enlace); outline-offset: 1px; }
+  .formulario button { justify-self: start; padding: .6rem 1.2rem; border: 0; border-radius: .4rem; background: var(--enlace); color: var(--fondo); font: inherit; font-weight: 550; cursor: pointer; }
+  .formulario button:hover { text-decoration: underline; }
+  .formulario button:focus-visible { outline: 3px solid var(--enlace); outline-offset: 3px; }
+  .contacto .aviso { margin-top: 0; font-size: .85rem; }
+  .contacto .enviado { margin-top: 0; padding: .75rem 1rem; border-radius: .4rem; background: var(--tinte); color: var(--texto); font-weight: 550; }
+
   /* Pie y logos: el tamaño de los logos se cambia en height */
-  .contacto { background: var(--marca); color: var(--sobre-marca); padding: 4.5rem 0 2.5rem; }
-  .contacto .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2.5rem 4rem; }
-  .contacto h2 { margin-bottom: 1rem; }
-  .contacto a { color: inherit; font-size: clamp(1.2rem, 3vw, 1.8rem); }
-  .contacto p { margin-top: 1rem; }
-  .contacto .pie { flex-basis: 100%; margin-top: 0; font-size: .95rem; }
+  .pie { background: var(--marca); color: var(--sobre-marca); padding: 2rem 0; }
+  .pie .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 4rem; }
   .logos { display: flex; align-items: center; gap: 2rem; }
   .logos a { display: block; }
-  .logos img { display: block; width: auto; height: 10.5rem; }
+  .logos img { display: block; width: auto; height: 8.5rem; }
 
   .grupo { margin: 3.5rem 0 1.25rem; color: var(--enlace); }
   h2 + .grupo { margin-top: 0; }
@@ -141,19 +153,21 @@
   .todas { margin-top: 2rem; }
   .docencia, .seguida { padding-top: 0; }
 
-  @media (max-width: 50rem) {
-    html { scroll-padding-top: 8rem; }
-    .ancho { width: calc(100% - 2.5rem); }
+  @media (max-width: 66rem) {
     .menu .ancho { flex-wrap: wrap; row-gap: 0; padding: .5rem 0; }
     .menu .nombre { width: 100%; }
     .menu ul { flex-wrap: wrap; padding: .35rem 0 .5rem; gap: .35rem 1.4rem; }
+  }
+  @media (max-width: 50rem) {
+    html { scroll-padding-top: 8rem; }
+    .ancho { width: calc(100% - 2.5rem); }
     .js #conferences, .js #teaching, .js [data-page="experience"].dos { padding-top: 4rem; }
     .portada .ancho { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-top: 2rem; }
     .retrato { aspect-ratio: 1; }
     .logos { gap: 1.25rem; }
     .logos img { height: min(6.5rem, 25vw); }
     section { padding: 4rem 0; }
-    .proyectos, .dos, .sobre .ancho { grid-template-columns: minmax(0, 1fr); }
+    .proyectos, .dos, .sobre .ancho, .contacto { grid-template-columns: minmax(0, 1fr); }
     .proyectos { gap: 3rem; }
     .destacado { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
     .dos, .docencia, .seguida { padding-top: 0; }
@@ -161,6 +175,7 @@
   }
   @media (max-width: 30rem) {
     .enlaces { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+    .formulario { grid-template-columns: minmax(0, 1fr); }
     .enlaces a { padding: .55rem .6rem; gap: .4rem; font-size: .9rem; white-space: nowrap; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -584,7 +599,7 @@
         <div>
           <p class="fecha">2026</p>
           <h3>EEG Evaluation of Brain Activity After Focused Ultrasound in Patients with Alzheimer’s Disease</h3>
-          <p>Funded by the Pesl Alzheimer Foundation (Pesl-Alzheimer-Stiftung), Munich, Germany. (Project 80765114).</p>
+          <p>Funded by the Pesl Alzheimer Foundation (Pesl-Alzheimer-Stiftung), Munich, Germany (Project 80765114).</p>
           <p><strong>Principal Investigator</strong>, LMU Klinikum, Munich, Germany</p>
           <p>Co-PIs Prof. Dr. med. Robert Perneczky and Dr. med. Boris-Stephan Rauchmann (LMU Klinikum)</p>
         </div>
@@ -630,21 +645,37 @@
       </ul>
     </div>
   </section>
+
+  <section id="contact" data-page="contact">
+    <div class="ancho contacto">
+      <div>
+        <h2>Contact</h2>
+        <a class="direccion" href="mailto:s.altaresl@upm.es">s.altaresl@upm.es</a>
+        <p>Department of Computer Systems<br>Escuela Técnica Superior de Ingeniería de Sistemas Informáticos<br>Universidad Politécnica de Madrid</p>
+      </div>
+      <!-- FORMULARIO: lo reenvía FormSubmit al correo que aparece en action -->
+      <form class="formulario" action="https://formsubmit.co/s.altaresl@upm.es" method="POST">
+        <p class="enviado" role="status" hidden>Message sent. Thank you.</p>
+        <input type="hidden" name="_subject" value="New message from the website">
+        <input type="hidden" name="_next" value="https://sergio94al.github.io/?sent=1#contact">
+        <label>Name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label class="largo">Message<textarea name="message" rows="6" required></textarea></label>
+        <button type="submit">Send message</button>
+        <p class="aviso">Messages are delivered through <a href="https://formsubmit.co/">FormSubmit</a>.</p>
+      </form>
+    </div>
+  </section>
 </main>
 
-<footer class="contacto" id="contact">
+<footer class="pie">
   <div class="ancho">
-    <div>
-      <h2>Contact</h2>
-      <a href="mailto:s.altaresl@upm.es">s.altaresl@upm.es</a>
-      <p>Escuela Técnica Superior de Ingeniería de Sistemas Informáticos<br>Universidad Politécnica de Madrid</p>
-    </div>
+    <p>Escuela Técnica Superior de Ingeniería de Sistemas Informáticos<br>Universidad Politécnica de Madrid<br><small>Last updated: December 2026.</small></p>
     <!-- LOGOS: sube los archivos oficiales como logo-upm-blanco.png y logo-etsisi-blanco.png -->
     <div class="logos">
       <a href="https://www.upm.es/"><img src="logo-upm-blanco.png" alt="Universidad Politécnica de Madrid" onerror="this.parentElement.remove()"></a>
       <a href="https://www.etsisi.upm.es/"><img src="logo-etsisi-blanco.png" alt="ETSISI" onerror="this.parentElement.remove()"></a>
     </div>
-    <p class="pie">Last updated: December 2026.</p>
   </div>
 </footer>
 
@@ -693,11 +724,8 @@
     if (!destino || primero === bloque && (destino === bloque || id === "experience")) window.scrollTo({ top: 0, behavior: "instant" });
     else destino.scrollIntoView({ behavior: "instant" });
   }
-  // "Contact" baja al pie sin cambiar de página.
-  document.querySelector('.menu a[href="#contact"]').addEventListener("click", e => {
-    e.preventDefault();
-    document.getElementById("contact").scrollIntoView();
-  });
+  // Aviso al volver después de enviar el formulario.
+  if (new URLSearchParams(location.search).has("sent")) document.querySelector(".enviado").hidden = false;
   window.addEventListener("hashchange", abrir);
   abrir();
 </script>
