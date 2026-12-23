@@ -8,6 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap" rel="stylesheet">
+<!-- Iconos de los perfiles -->
+<link href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/fontawesome.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/brands.min.css" rel="stylesheet">
 <style>
   /* COLORES: cambia --marca para dar otro tono a toda la página */
   :root {
@@ -69,7 +73,8 @@
   .cargo { margin-top: 1.25rem; font-size: 1.1rem; }
   .lema { margin-top: 1.25rem; font-size: 1.1rem; line-height: 1.5; max-width: 52ch; }
   .enlaces { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
-  .enlaces a { display: block; padding: .55rem 1.1rem; border: 1.5px solid currentColor; border-radius: .4rem; color: inherit; text-decoration: none; font-weight: 550; }
+  .enlaces a { display: flex; align-items: center; gap: .5rem; padding: .55rem 1.1rem; border: 1.5px solid currentColor; border-radius: .4rem; color: inherit; text-decoration: none; font-weight: 550; }
+  .enlaces i { font-size: 1.15em; line-height: 1; }
   .enlaces a:hover, .enlaces .principal { background: var(--sobre-marca); color: var(--marca); border-color: var(--sobre-marca); }
 
   /* Fotos: se recortan solas al hueco */
@@ -180,12 +185,12 @@
       <p class="lema">Multidisciplinary research in artificial intelligence and quantum computing, connecting medicine, agriculture and industry.</p>
       <ul class="enlaces">
         <li><a class="principal" href="mailto:s.altaresl@upm.es">Email me</a></li>
-        <li><a href="https://scholar.google.com/citations?user=Kt-IncYAAAAJ">Google Scholar</a></li>
-        <li><a href="https://www.scopus.com/authid/detail.uri?authorId=57224890318">Scopus</a></li>
-        <li><a href="https://orcid.org/0000-0002-0847-6113">ORCID</a></li>
-        <li><a href="https://www.researchgate.net/profile/Sergio-Altares-Lopez-2">ResearchGate</a></li>
-        <li><a href="https://github.com/sergio94al">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/sergio-altares-lopez94/">LinkedIn</a></li>
+        <li><a href="https://scholar.google.com/citations?user=Kt-IncYAAAAJ"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a></li>
+        <li><a href="https://www.scopus.com/authid/detail.uri?authorId=57224890318"><i class="ai ai-scopus" aria-hidden="true"></i>Scopus</a></li>
+        <li><a href="https://orcid.org/0000-0002-0847-6113"><i class="ai ai-orcid" aria-hidden="true"></i>ORCID</a></li>
+        <li><a href="https://www.researchgate.net/profile/Sergio-Altares-Lopez-2"><i class="ai ai-researchgate" aria-hidden="true"></i>ResearchGate</a></li>
+        <li><a href="https://github.com/sergio94al"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/sergio-altares-lopez94/"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>LinkedIn</a></li>
       </ul>
     </div>
     <!-- TU FOTO: súbela con el nombre foto.jpg (mejor vertical) -->
