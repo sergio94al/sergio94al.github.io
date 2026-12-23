@@ -99,6 +99,12 @@
   /* Investigación */
   .investigacion { background: var(--tinte); }
   .investigacion .foto { background: var(--fondo); }
+  .investigacion h3 { text-align: center; }
+  @media (min-width: 50.01rem) {
+    .investigacion .proyectos { row-gap: 0; }
+    .investigacion .proyecto { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+    .investigacion h3 { align-self: center; }
+  }
   .proyectos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
   .proyecto .foto { aspect-ratio: 3 / 2; margin-bottom: 1.25rem; }
   .proyecto p { margin-top: .5rem; color: var(--suave); max-width: 58ch; }
@@ -150,6 +156,13 @@
   .todas { margin-top: 2rem; }
   .docencia, .seguida { padding-top: 0; }
 
+  /* Texto justificado: solo en pantallas anchas, para que no queden huecos */
+  @media (min-width: 66.01rem) {
+    .sobre p + p, .proyecto p, .lista p { text-align: justify; }
+    .sobre p + p, .proyecto p { hyphens: auto; }
+    .investigacion .proyecto p { max-width: none; }
+    .sobre .colabora p, .dos .lista p { text-align: start; hyphens: manual; }
+  }
   @media (max-width: 66rem) {
     .menu .ancho { flex-wrap: wrap; row-gap: 0; padding: .5rem 0; }
     .menu .nombre { width: 100%; }
