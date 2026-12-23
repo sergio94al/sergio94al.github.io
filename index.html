@@ -123,6 +123,7 @@
   .lista .con-foto { grid-template-columns: 7rem minmax(0, 1fr) auto auto; align-items: center; padding: 1rem 0; }
   .mini { display: block; width: 8rem; aspect-ratio: 4 / 3; border-radius: .4rem; overflow: hidden; }
   .mini img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .mini.portada-libro { width: 6.5rem; aspect-ratio: auto; border-radius: 0; }
   .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; padding-top: 0; }
   .dos .lista li { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; }
   .dos h2 { margin-bottom: 1.5rem; }
@@ -498,13 +499,14 @@
     <div class="ancho">
       <h2>Books and outreach</h2>
       <ul class="lista">
-        <li>
+        <li class="con-foto">
           <span class="fecha">2025</span>
           <div>
             <h3>Tecnoaventuras. Technological Stories that Defy the Imagination</h3>
             <p>Alberto R. Rodríguez Iglesias and <strong>Sergio Altares-López</strong>. <em>Calasanz Institute of Education Sciences (ICCE), ISBN 978-84-7278-654-7</em>.</p>
             <p>Short stories that introduce young readers to emerging technologies. Bilingual edition in Spanish and English.</p>
           </div>
+          <a class="mini portada-libro" href="libro-tecnoaventuras.webp"><img src="libro-tecnoaventuras.webp" alt="Cover of the bilingual book Tecnoaventuras / Technoadventures" onerror="this.parentElement.remove()"></a>
           <div class="ver"><a href="https://www.icce.es/producto/tecnoaventuras-historias-tecnologicas-que-desafian-la-imaginacion/">Book</a></div>
         </li>
         <li>
