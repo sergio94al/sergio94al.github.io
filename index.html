@@ -215,6 +215,16 @@
     #publications .lista h3::before, #conferences .lista h3::before { content: none; }
   }
   .todas { margin-top: 2rem; }
+
+  /* Filtro por área en publicaciones y charlas */
+  .filtro { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 2rem; }
+  .filtro p { margin-right: .5rem; color: var(--suave); }
+  .filtro button { padding: .35rem .9rem; border: 1.5px solid var(--linea); border-radius: .4rem; background: none; color: var(--enlace); font: inherit; font-size: .95rem; cursor: pointer; }
+  .filtro button:hover { border-color: var(--enlace); }
+  .filtro button:focus-visible { outline: 3px solid var(--enlace); outline-offset: 2px; }
+  .filtro [aria-pressed="true"] { background: var(--enlace); border-color: var(--enlace); color: var(--fondo); font-weight: 550; }
+  .filtro + .grupo { margin-top: 0; }
+  #publications [hidden], #conferences [hidden] { display: none; }
   .docencia, .seguida { padding-top: 0; }
 
   /* Docencia: asignaturas a la izquierda y trabajos dirigidos a la derecha */
@@ -388,6 +398,8 @@
   <section id="publications" data-page="publications">
     <div class="ancho">
       <h2>Publications</h2>
+      <!-- FILTRO: los botones se crean solos a partir de las etiquetas de cada publicación -->
+      <div class="filtro" role="group" aria-labelledby="filtro-texto" hidden><p id="filtro-texto">Filter by area</p></div>
       <h3 class="grupo">Journal articles (JCR)</h3>
       <ul class="lista">
         <!-- Copia desde <li> hasta </li> para añadir otra publicación -->
@@ -483,6 +495,8 @@
   <section class="seguida" id="conferences" data-page="talks">
     <div class="ancho">
       <h2>Talks and outreach</h2>
+      <!-- FILTRO: los botones se crean solos a partir de las etiquetas de cada entrada -->
+      <div class="filtro" role="group" aria-labelledby="filtro-charlas" hidden><p id="filtro-charlas">Filter by area</p></div>
       <h3 class="grupo">Conference contributions</h3>
       <ul class="lista">
         <!-- CONGRESOS: copia desde <li> hasta </li> para añadir otro -->
@@ -824,6 +838,31 @@
     else img.addEventListener("error", () => dibujar(img, n));
   });
 
+  // FILTRO de publicaciones y charlas: un botón por etiqueta (se omiten las que llevan todas, porque no filtrarían nada)
+  document.querySelectorAll(".filtro").forEach(filtro => {
+    const seccion = filtro.closest("section");
+    const entradas = [...seccion.querySelectorAll(".lista li")].map(li => {
+      li.style.counterSet = "articulo " + ([...li.parentElement.children].indexOf(li) + 1); // conserva su número al filtrar
+      return { li, areas: [...li.querySelectorAll(".areas span")].map(e => e.textContent.trim()) };
+    });
+    const areas = [...new Set(entradas.flatMap(a => a.areas))].filter(x => !entradas.every(a => a.areas.includes(x)));
+    ["All", ...areas].forEach((area, n) => {
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.textContent = area;
+      boton.setAttribute("aria-pressed", n === 0);
+      boton.addEventListener("click", () => {
+        filtro.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === boton));
+        entradas.forEach(a => { a.li.hidden = n > 0 && !a.areas.includes(area); });
+        seccion.querySelectorAll(".lista").forEach(lista => {
+          lista.hidden = lista.previousElementSibling.hidden = !lista.querySelector("li:not([hidden])");
+        });
+      });
+      filtro.append(boton);
+    });
+    filtro.hidden = false;
+  });
+
   // TRADUCCIÓN: a la izquierda el texto inglés tal como está en la página; a la derecha, el español.
   // Si cambias un texto inglés, cámbialo también aquí (o pon data-es="..." en su etiqueta). Lo que no esté en la lista se queda en inglés.
   const ES = {
@@ -869,6 +908,8 @@
     "Read": "Leer",
     "Book": "Libro",
     "Journal articles (JCR)": "Artículos en revistas (JCR)",
+    "Filter by area": "Filtrar por área",
+    "All": "Todas",
     "Selected Preprints": "Selección de preprints",
     "Artificial intelligence": "Inteligencia artificial",
     "Medicine": "Medicina",
@@ -910,16 +951,17 @@
     "Master’s theses": "Trabajos Fin de Máster",
     "Bachelor’s theses": "Trabajos Fin de Grado",
     "Evolutionary strategy for the automatic generation and training of efficient convolutional neural networks (CNNs) for image classification": "Estrategia evolutiva para la generación y entrenamiento automáticos de redes neuronales convolucionales (CNN) eficientes para la clasificación de imágenes",
-    "Co-supervisor. Master’s Degree in Automation and Robotics, Technical University of Madrid, 2023": "Codirector. Máster en Automática y Robótica, Universidad Politécnica de Madrid, 2023",
-    "Supervisor. Elite Master’s Program in Data Science, Ludwig-Maximilians-Universität München, Germany, 2025": "Director. Elite Master’s Program in Data Science, Ludwig-Maximilians-Universität München, Alemania, 2025",
-    "Co-supervisor. Artificial Intelligence for Science and Technology, University of Milano-Bicocca, University of Milano and University of Pavia, Italy, 2026": "Codirector. Artificial Intelligence for Science and Technology, Universidad de Milán-Bicocca, Universidad de Milán y Universidad de Pavía, Italia, 2026",
+    "Master’s Degree in Automation and Robotics, Technical University of Madrid, 2023": "Máster en Automática y Robótica, Universidad Politécnica de Madrid, 2023",
+    "Elite Master’s Program in Data Science, Ludwig-Maximilians-Universität München, Germany, 2025": "Elite Master’s Program in Data Science, Ludwig-Maximilians-Universität München, Alemania, 2025",
+    "Artificial Intelligence for Science and Technology, University of Milano-Bicocca, University of Milano and University of Pavia, Italy, 2026": "Artificial Intelligence for Science and Technology, Universidad de Milán-Bicocca, Universidad de Milán y Universidad de Pavía, Italia, 2026",
     "Mathematical Engineering and Artificial Intelligence, Comillas Pontifical University (ICAI), Spain, 2026": "Ingeniería Matemática e Inteligencia Artificial, Universidad Pontificia Comillas (ICAI), España, 2026",
     "Integration of hybrid quantum-classical architectures in multimodal models: medical applications": "Integración de arquitecturas híbridas cuántico-clásicas en modelos multimodales: aplicaciones médicas",
-    "Generative AI for Medical Images: Evaluating Synthetic Data in Diagnostic Model": "IA generativa para imágenes médicas: evaluación de datos sintéticos en modelos de diagnóstico",
+    "Generative artificial intelligence for medical images: Evaluating synthetic data in diagnostic models": "Inteligencia artificial generativa para imágenes médicas: evaluación de datos sintéticos en modelos de diagnóstico",
     "Multimodal Deep Learning for Three-Class Alzheimer’s Disease Staging Using MRI, PET, and Clinical Features": "Aprendizaje profundo multimodal para la estadificación del alzhéimer en tres clases mediante resonancia magnética, PET y variables clínicas",
     "Classification of Different Stages in Neurodegenerative Diseases": "Clasificación de los distintos estadios en enfermedades neurodegenerativas",
     "Development of an Augmented Reality Application to Support Agronomic Decision-Making with Integration of an Artificial Intelligence Model": "Desarrollo de una aplicación de Realidad Aumentada para el apoyo en la toma de decisiones agronómicas con integración de un modelo de Inteligencia Artificial",
-    "Co-supervisor. Master’s Degree in Telecommunications Engineering, Comillas Pontifical University (ICAI), Spain, 2025": "Codirector. Máster Universitario en Ingeniería de Telecomunicaciones, Universidad Pontificia Comillas (ICAI), España, 2025",
+    "Master’s Degree in Telecommunications Engineering, Comillas Pontifical University (ICAI), Spain, 2025": "Máster Universitario en Ingeniería de Telecomunicaciones, Universidad Pontificia Comillas (ICAI), España, 2025",
+    "Related article:": "Artículo relacionado:",
     "2026–present": "Desde 2026",
     "2019–present": "Desde 2019",
     "Assistant Professor": "Profesor Ayudante Doctor",
@@ -954,7 +996,7 @@
     "Board Member": "Miembro de la Junta de Gobierno",
     "Official Association of Agricultural Technical Engineers of Central Spain (COITAC)": "Colegio Oficial de Ingenieros Técnicos Agrícolas de Centro (COITAC)",
     "Website": "Web",
-    "Last updated: December 2026.": "Última actualización: diciembre de 2026.",
+    "Sergio Altares-López. Last updated: December 2026.": "Sergio Altares-López. Última actualización: diciembre de 2026.",
     "Sergio Altares-López, PhD | Academic Website": "Sergio Altares-López, PhD | Web académica",
     "Portrait of Sergio Altares-López": "Retrato de Sergio Altares-López",
     "Illustration of a quantum circuit combined with a neural network": "Ilustración de un circuito cuántico combinado con una red neuronal",
