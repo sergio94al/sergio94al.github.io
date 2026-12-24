@@ -217,6 +217,12 @@
   .todas { margin-top: 2rem; }
   .docencia, .seguida { padding-top: 0; }
 
+  /* Docencia: asignaturas a la izquierda y trabajos dirigidos a la derecha */
+  .columnas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 4rem; }
+  .columnas .lista h3 { font-size: 1.15rem; line-height: 1.35; text-wrap: wrap; }
+  .columnas .lista li { padding: 1.1rem 0; }
+  @media (max-width: 50rem) { .columnas { grid-template-columns: minmax(0, 1fr); } }
+
   /* Texto justificado: solo en pantallas anchas, para que no queden huecos */
   @media (min-width: 66.01rem) {
     .sobre p + p, .proyecto p { text-align: justify; }
@@ -598,7 +604,8 @@
   </section>
 
   <section class="docencia" id="teaching" data-page="teaching">
-    <div class="ancho">
+    <div class="ancho columnas">
+      <div>
       <h2>Teaching</h2>
       <!-- CURSOS: para un curso nuevo, copia desde <h3 class="grupo"> hasta </ul> y ponlo arriba -->
       <h3 class="grupo">2026–2027</h3>
@@ -634,6 +641,37 @@
           <p>Master of Science in Neuro-Cognitive Psychology, Ludwig-Maximilians-Universität München, Germany</p>
         </li>
       </ul>
+      </div>
+      <div id="theses">
+      <h2>Selected supervised theses</h2>
+      <!-- TRABAJOS DIRIGIDOS: copia desde <li> hasta </li> para añadir otro -->
+      <h3 class="grupo">Master’s theses</h3>
+      <ul class="lista">
+        <li style="display: block">
+          <h3>Multimodal Deep Learning for Three-Class Alzheimer’s Disease Staging Using MRI, PET, and Clinical Features</h3>
+          <p>Co-supervisor. Artificial Intelligence for Science and Technology, University of Milano-Bicocca, University of Milano and University of Pavia, Italy, 2026</p>
+        </li>
+        <li style="display: block">
+          <h3>Classification of Different Stages in Neurodegenerative Diseases</h3>
+          <p>Supervisor. Elite Master’s Program in Data Science, Ludwig-Maximilians-Universität München, Germany, 2025</p>
+        </li>
+        <li style="display: block">
+          <h3>Evolutionary strategy for the automatic generation and training of efficient convolutional neural networks (CNNs) for image classification</h3>
+          <p>Co-supervisor. Master’s Degree in Automation and Robotics, Technical University of Madrid, 2023</p>
+        </li>
+      </ul>
+      <h3 class="grupo">Bachelor’s theses</h3>
+      <ul class="lista">
+        <li style="display: block">
+          <h3>Integration of hybrid quantum-classical architectures in multimodal models: medical applications</h3>
+          <p>Mathematical Engineering and Artificial Intelligence, Comillas Pontifical University (ICAI), Spain, 2026</p>
+        </li>
+        <li style="display: block">
+          <h3>Remote sensing for abandoned crop fields detection by using deep learning</h3>
+          <p>Mathematical Engineering and Artificial Intelligence, Comillas Pontifical University (ICAI), Spain, 2026</p>
+        </li>
+      </ul>
+      </div>
     </div>
   </section>
 
@@ -797,7 +835,8 @@
     "Technical University of Madrid (UPM)": "Universidad Politécnica de Madrid (UPM)",
     "School of Computer Systems Engineering": "Escuela Técnica Superior de Ingeniería de Sistemas Informáticos",
     "Technical University of Madrid": "Universidad Politécnica de Madrid",
-    "Multidisciplinary research in artificial intelligence and quantum computing, connecting different fields and applications.": "Investigación multidisciplinar en inteligencia artificial y computación cuántica; conectando distintos campos y aplicaciones.",    "About me": "Sobre mí",
+    "Multidisciplinary research in artificial intelligence and quantum computing, connecting different fields and applications.": "Investigación multidisciplinar en inteligencia artificial y computación cuántica; conectando distintos campos y aplicaciones.",
+    "About me": "Sobre mí",
     "Multidisciplinary Applied Artificial Intelligence & Quantum Machine Learning": "Inteligencia artificial aplicada y aprendizaje automático cuántico",
     "My research focuses on the development of machine learning, deep learning and evolutionary optimization methods, combining classical and quantum approaches to address real-world problems. I have worked across different application domains, including medical imaging, precision agriculture and industrial applications, with research experience in both academic institutions and the private sector.": "Mi investigación se centra en el desarrollo de métodos de aprendizaje automático, aprendizaje profundo y optimización evolutiva, combinando enfoques clásicos y cuánticos para abordar problemas reales. He trabajado en distintos ámbitos de aplicación, como la imagen médica, la agricultura de precisión y las aplicaciones industriales, con experiencia investigadora tanto en instituciones académicas como en el sector privado.",
     "Open to collaboration": "Abierto a colaborar",
@@ -862,6 +901,15 @@
     "Bachelor’s Degree in Information Systems, Technical University of Madrid": "Grado en Sistemas de Información, Universidad Politécnica de Madrid",
     "Functional Magnetic Resonance Imaging: Theory, Design, and Analysis": "Resonancia Magnética Funcional: teoría, diseño y análisis",
     "Master of Science in Neuro-Cognitive Psychology, Ludwig-Maximilians-Universität München, Germany": "Máster en Psicología Neurocognitiva, Ludwig-Maximilians-Universität München, Alemania",
+    "Selected supervised theses": "Selección de trabajos dirigidos",
+    "Master’s theses": "Trabajos Fin de Máster",
+    "Bachelor’s theses": "Trabajos Fin de Grado",
+    "Evolutionary strategy for the automatic generation and training of efficient convolutional neural networks (CNNs) for image classification": "Estrategia evolutiva para la generación y entrenamiento automáticos de redes neuronales convolucionales (CNN) eficientes para la clasificación de imágenes",
+    "Co-supervisor. Master’s Degree in Automation and Robotics, Technical University of Madrid, 2023": "Codirector. Máster en Automática y Robótica, Universidad Politécnica de Madrid, 2023",
+    "Supervisor. Elite Master’s Program in Data Science, Ludwig-Maximilians-Universität München, Germany, 2025": "Director. Elite Master’s Program in Data Science, Ludwig-Maximilians-Universität München, Alemania, 2025",
+    "Co-supervisor. Artificial Intelligence for Science and Technology, University of Milano-Bicocca, University of Milano and University of Pavia, Italy, 2026": "Codirector. Artificial Intelligence for Science and Technology, Universidad de Milán-Bicocca, Universidad de Milán y Universidad de Pavía, Italia, 2026",
+    "Mathematical Engineering and Artificial Intelligence, Comillas Pontifical University (ICAI), Spain, 2026": "Ingeniería Matemática e Inteligencia Artificial, Universidad Pontificia Comillas (ICAI), España, 2026",
+    "Integration of hybrid quantum-classical architectures in multimodal models: medical applications": "Integración de arquitecturas híbridas cuántico-clásicas en modelos multimodales: aplicaciones médicas",
     "2026–present": "Desde 2026",
     "2019–present": "Desde 2019",
     "Assistant Professor": "Profesor Ayudante Doctor",
