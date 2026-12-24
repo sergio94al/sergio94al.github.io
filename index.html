@@ -101,6 +101,14 @@
   .menu .nombre { font-weight: 600; margin-right: auto; }
   .menu [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .45em; }
 
+  /* Selector de idioma */
+  .idioma { display: none; flex: none; margin-left: 1.75rem; border: 1.5px solid currentColor; border-radius: .4rem; overflow: hidden; }
+  .js .idioma { display: flex; }
+  .en-home .menu .idioma { margin-left: auto; }
+  .idioma button { padding: .2rem .6rem; border: 0; background: none; color: inherit; font: inherit; font-size: .9rem; cursor: pointer; }
+  .idioma button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+  .idioma [aria-pressed="true"] { background: var(--sobre-marca); color: var(--marca); font-weight: 600; }
+
   /* Páginas: solo se ve la elegida en el menú */
   body { min-height: 100vh; display: flex; flex-direction: column; }
   main { flex: 1; }
@@ -216,9 +224,11 @@
     .investigacion .proyecto p { max-width: none; }
     .sobre .colabora p { text-align: start; hyphens: manual; }
   }
-  @media (max-width: 66rem) {
+  @media (max-width: 78rem) {
     .menu .ancho { flex-wrap: wrap; row-gap: 0; padding: .5rem 0; }
-    .menu .nombre { width: 100%; }
+    .menu .nombre { width: auto; }
+    .menu ul { order: 1; width: 100%; }
+    .menu .idioma { margin-left: auto; }
     .menu ul { flex-wrap: wrap; padding: .35rem 0 .5rem; gap: .35rem 1.4rem; }
   }
   @media (max-width: 50rem) {
@@ -260,6 +270,10 @@
       <li><a href="#experience">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <div class="idioma">
+      <button type="button" data-idioma="en" aria-label="English">EN</button>
+      <button type="button" data-idioma="es" aria-label="Español">ES</button>
+    </div>
   </div>
 </nav>
 
@@ -646,7 +660,7 @@
       </ul>
     </div>
     <div id="education">
-      <h2>Education</h2>
+      <h2 data-es="Formación">Education</h2>
       <ul class="lista">
         <li>
           <span class="fecha">2020–2025</span>
@@ -767,8 +781,168 @@
     else img.addEventListener("error", () => dibujar(img, n));
   });
 
+  // TRADUCCIÓN: a la izquierda el texto inglés tal como está en la página; a la derecha, el español.
+  // Si cambias un texto inglés, cámbialo también aquí (o pon data-es="..." en su etiqueta). Lo que no esté en la lista se queda en inglés.
+  const ES = {
+    "Home": "Inicio",
+    "Publications": "Publicaciones",
+    "Projects": "Proyectos",
+    "Talks and outreach": "Charlas y divulgación",
+    "Teaching": "Docencia",
+    "Experience": "Experiencia",
+    "Contact": "Contacto",
+    "Assistant Professor, Ph.D.": "Profesor Ayudante Doctor",
+    "Department of Computer Systems": "Departamento de Sistemas Informáticos",
+    "School of Computer Systems Engineering (ETSISI)": "Escuela Técnica Superior de Ingeniería de Sistemas Informáticos (ETSISI)",
+    "Technical University of Madrid (UPM)": "Universidad Politécnica de Madrid (UPM)",
+    "School of Computer Systems Engineering": "Escuela Técnica Superior de Ingeniería de Sistemas Informáticos",
+    "Technical University of Madrid": "Universidad Politécnica de Madrid",
+    "Multidisciplinary research in artificial intelligence and quantum computing, connecting medicine, agriculture and industry.": "Investigación multidisciplinar en inteligencia artificial y computación cuántica, que conecta la medicina, la agricultura y la industria.",
+    "About me": "Sobre mí",
+    "Multidisciplinary Applied Artificial Intelligence & Quantum Machine Learning": "Inteligencia artificial aplicada y aprendizaje automático cuántico desde un enfoque multidisciplinar",
+    "My research focuses on the development of machine learning, deep learning and evolutionary optimization methods, combining classical and quantum approaches to address real-world problems. I have worked across different application domains, including medical imaging, precision agriculture and industrial applications, with research experience in both academic institutions and the private sector.": "Mi investigación se centra en el desarrollo de métodos de aprendizaje automático, aprendizaje profundo y optimización evolutiva, combinando enfoques clásicos y cuánticos para abordar problemas reales. He trabajado en distintos ámbitos de aplicación, como la imagen médica, la agricultura de precisión y las aplicaciones industriales, con experiencia investigadora tanto en instituciones académicas como en el sector privado.",
+    "Open to collaboration": "Abierto a colaborar",
+    "Research in artificial intelligence and quantum computing": "Investigación en inteligencia artificial y computación cuántica",
+    "Joint projects and international and national proposals": "Proyectos conjuntos y propuestas nacionales e internacionales",
+    "Joint publications": "Publicaciones conjuntas",
+    "Student supervision and academic exchange": "Dirección de estudiantes e intercambio académico",
+    "Applied AI research with industry partners": "Investigación aplicada en IA con empresas",
+    "Email me": "Escríbeme",
+    "Research areas": "Líneas de investigación",
+    "Quantum machine learning": "Aprendizaje automático cuántico",
+    "Quantum machine learning (QML) and quantum-inspired algorithms, from automatic circuit design to real-world applications in classification, image segmentation and prediction.": "Aprendizaje automático cuántico (QML) y algoritmos de inspiración cuántica, desde el diseño automático de circuitos hasta aplicaciones reales en clasificación, segmentación de imágenes y predicción.",
+    "Artificial intelligence for medical applications": "Inteligencia artificial para aplicaciones médicas",
+    "Machine learning and deep learning for medical imaging and clinical data, with a focus on explainable models that support diagnosis and disease assessment.": "Aprendizaje automático y profundo para imagen médica y datos clínicos, con especial atención a modelos explicables que apoyen el diagnóstico y la evaluación de enfermedades.",
+    "Precision agriculture": "Agricultura de precisión",
+    "Artificial intelligence, computer vision, sensing and automation systems for agriculture, from remote sensing and yield prediction to crop monitoring and weed detection.": "Inteligencia artificial, visión por computador, sensores y sistemas de automatización para la agricultura, desde la teledetección y la predicción de cosechas hasta el seguimiento de cultivos y la detección de malas hierbas.",
+    "News": "Noticias",
+    "Dec 2026": "Dic 2026",
+    "New article in Scientific Reports": "Nuevo artículo en Scientific Reports",
+    "Study on staging dementia severity from structural MRI and clinical data.": "Estudio sobre la estimación de la gravedad de la demencia a partir de resonancia magnética estructural y datos clínicos.",
+    "New article in Quantum Machine Intelligence": "Nuevo artículo en Quantum Machine Intelligence",
+    "Automatic generation of hybrid quantum-classical neural networks to predict crop yield from satellite images.": "Generación automática de redes neuronales híbridas cuántico-clásicas para predecir el rendimiento de cultivos con imágenes de satélite.",
+    "Book signing at the Madrid Book Fair": "Firma de libros en la Feria del Libro de Madrid",
+    "Signing copies of Tecnoaventuras at the Feria del Libro de Madrid, held in El Retiro Park.": "Firma de ejemplares de Tecnoaventuras en la Feria del Libro de Madrid, en el Parque de El Retiro.",
+    "Read": "Leer",
+    "Book": "Libro",
+    "Journal articles (JCR)": "Artículos en revistas (JCR)",
+    "Selected Preprints": "Selección de preprints",
+    "Artificial intelligence": "Inteligencia artificial",
+    "Medicine": "Medicina",
+    "Agriculture": "Agricultura",
+    "Education": "Educación",
+    "Robotics": "Robótica",
+    "Automation": "Automatización",
+    "Industry": "Industria",
+    "Code": "Código",
+    "Full list on Google Scholar": "Lista completa en Google Scholar",
+    "Conference contributions": "Contribuciones a congresos",
+    ". In Spanish.": ". En español.",
+    "Poster": "Póster",
+    "Event": "Evento",
+    "Paper": "Artículo",
+    "Course": "Curso",
+    "Books and outreach": "Libros y divulgación",
+    "Tecnoaventuras. Technological Stories that Defy the Imagination": "Tecnoaventuras. Historias tecnológicas que desafían la imaginación",
+    "Alberto R. Rodríguez Iglesias and": "Alberto R. Rodríguez Iglesias y",
+    "Calasanz Institute of Education Sciences (ICCE), ISBN 978-84-7278-654-7": "Instituto Calasanz de Ciencias de la Educación (ICCE), ISBN 978-84-7278-654-7",
+    "Short stories that introduce young readers to emerging technologies. Bilingual edition in Spanish and English.": "Relatos que acercan las tecnologías emergentes a los jóvenes lectores. Edición bilingüe en español e inglés.",
+    "Interview on new technologies in agricultural engineering education": "Entrevista sobre nuevas tecnologías en la enseñanza de la ingeniería agrícola",
+    "Member of the month, General Council of Official Associations of Agricultural Technical Engineers of Spain": "Colegiado del mes, Consejo General de Colegios Oficiales de Ingenieros Técnicos Agrícolas de España",
+    "Selected invited talks and lectures": "Selección de charlas y clases invitadas",
+    "Invited talk (webinar), 1st Congress on Artificial Intelligence in Science and Healthcare, Spain, 14–16 April 2026": "Charla invitada (webinar), 1.er Congreso de Inteligencia Artificial en Ciencia y Sanidad, España, 14–16 de abril de 2026",
+    "Talk, PhD Program in Digital Systems, Digital Technology Research and Development Center (CITEDI), Instituto Politécnico Nacional, Mexico, 20 June 2025": "Charla, Doctorado en Sistemas Digitales, Centro de Investigación y Desarrollo de Tecnología Digital (CITEDI), Instituto Politécnico Nacional, México, 20 de junio de 2025",
+    "Online lecture, International Summer School, Escuela Colombiana de Ingeniería Julio Garavito, Bogotá, Colombia, 13 June 2025": "Clase en línea, Escuela Internacional de Verano, Escuela Colombiana de Ingeniería Julio Garavito, Bogotá, Colombia, 13 de junio de 2025",
+    "Invited seminar, Master of Science in Signal Theory and Communications, ETSI Telecomunicación, Universidad Politécnica de Madrid, 10 March 2025": "Seminario invitado, Máster Universitario en Teoría de la Señal y Comunicaciones, ETSI Telecomunicación, Universidad Politécnica de Madrid, 10 de marzo de 2025",
+    "Seminar talk, IFISC (UIB-CSIC), Palma de Mallorca, Spain, 21 November 2024": "Seminario, IFISC (UIB-CSIC), Palma de Mallorca, España, 21 de noviembre de 2024",
+    "Machine Learning II": "Aprendizaje Automático II",
+    "Social Computation and Personalization": "Computación Social y Personalización",
+    "Cloud Infrastructures and Services": "Infraestructuras y Servicios en la Nube",
+    "Information Technology Audit and Control": "Auditoría y Control de Tecnologías de la Información",
+    "Bachelor’s Degree in Data Science and Artificial Intelligence, Universidad Politécnica de Madrid": "Grado en Ciencia de Datos e Inteligencia Artificial, Universidad Politécnica de Madrid",
+    "Bachelor’s Degree in Information Systems, Universidad Politécnica de Madrid": "Grado en Sistemas de Información, Universidad Politécnica de Madrid",
+    "Functional Magnetic Resonance Imaging: Theory, Design, and Analysis": "Resonancia Magnética Funcional: teoría, diseño y análisis",
+    "Master of Science in Neuro-Cognitive Psychology, Ludwig-Maximilians-Universität München, Germany": "Máster en Psicología Neurocognitiva, Ludwig-Maximilians-Universität München, Alemania",
+    "2026–present": "Desde 2026",
+    "2019–present": "Desde 2019",
+    "Assistant Professor": "Profesor Ayudante Doctor",
+    "Department of Computer Systems, Universidad Politécnica de Madrid": "Departamento de Sistemas Informáticos, Universidad Politécnica de Madrid",
+    "Postdoctoral Researcher": "Investigador posdoctoral",
+    "LMU Klinikum, Ludwig-Maximilians-Universität, Munich, Germany": "LMU Klinikum, Ludwig-Maximilians-Universität, Múnich, Alemania",
+    "Predoctoral Researcher": "Investigador predoctoral",
+    "Centre for Automation and Robotics, Spanish National Research Council (CSIC-UPM)": "Centro de Automática y Robótica, Consejo Superior de Investigaciones Científicas (CSIC-UPM)",
+    "Ph.D. in Automatic Control and Robotics": "Doctorado en Automática y Robótica",
+    "Thesis": "Tesis",
+    "Awarded": "Calificación",
+    "(highest distinction)": "(la más alta posible)",
+    "Master’s Degree in Business Analytics and Big Data": "Máster en Business Analytics y Big Data",
+    "Bachelor’s Degree in Agricultural Engineering": "Grado en Ingeniería Agrícola",
+    "Research projects": "Proyectos de investigación",
+    "EEG Evaluation of Brain Activity After Focused Ultrasound in Patients with Alzheimer’s Disease": "Evaluación mediante EEG de la actividad cerebral tras ultrasonidos focalizados en pacientes con enfermedad de Alzheimer",
+    "Funded by the Pesl Alzheimer Foundation (Pesl-Alzheimer-Stiftung), Munich, Germany (Project 80765114, €50,000).": "Financiado por la Fundación Pesl Alzheimer (Pesl-Alzheimer-Stiftung), Múnich, Alemania (Proyecto 80765114, 50.000 €).",
+    "Principal Investigator": "Investigador principal",
+    ", LMU Klinikum, Munich, Germany": ", LMU Klinikum, Múnich, Alemania",
+    "Co-PIs Prof. Dr. med. Robert Perneczky and Dr. med. Boris-Stephan Rauchmann (LMU Klinikum)": "Coinvestigadores principales: Prof. Dr. med. Robert Perneczky y Dr. med. Boris-Stephan Rauchmann (LMU Klinikum)",
+    "ki-alz. AI-Based Platform for Optimized Alzheimer’s Diagnosis, Treatment and Monitoring": "ki-alz. Plataforma basada en IA para optimizar el diagnóstico, el tratamiento y el seguimiento del alzhéimer",
+    "Funded by the German Federal Ministry of Research, Technology and Space (BMFTR), GO-Bio initial programme (Project 16LW0631).": "Financiado por el Ministerio Federal de Investigación, Tecnología y Espacio de Alemania (BMFTR), programa GO-Bio initial (Proyecto 16LW0631).",
+    "Principal Investigator Dr. med. Boris-Stephan Rauchmann (LMU Klinikum)": "Investigador principal: Dr. med. Boris-Stephan Rauchmann (LMU Klinikum)",
+    "Project website": "Web del proyecto",
+    "Image adapted from Rauchmann et al.,": "Imagen adaptada de Rauchmann et al.,",
+    "Image adapted from Altares-López et al.,": "Imagen adaptada de Altares-López et al.,",
+    "AgrarIA. Artificial Intelligence Applied to the Agricultural Production Value Chain 2050": "AgrarIA. Inteligencia artificial aplicada a la cadena de valor de la producción agraria 2050",
+    "Funded by the Spanish Ministry for Digital Transformation, R&D Missions in Artificial Intelligence programme (Project MIA.2021.M01.0004).": "Financiado por el Ministerio para la Transformación Digital, programa Misiones de I+D en Inteligencia Artificial (Proyecto MIA.2021.M01.0004).",
+    "Principal Investigators at CSIC: Prof. Dr. Angela Ribeiro (CAR) and Prof. Dr. Juan José García-Ripoll (IFF)": "Investigadores principales en el CSIC: Prof.ª Dra. Angela Ribeiro (CAR) y Prof. Dr. Juan José García-Ripoll (IFF)",
+    ", Centre for Automation and Robotics (CSIC-UPM), Spain": ", Centro de Automática y Robótica (CSIC-UPM), España",
+    "Professional service": "Servicio profesional",
+    "Board Member": "Miembro de la Junta de Gobierno",
+    "Official Association of Agricultural Technical Engineers of Central Spain (COITAC)": "Colegio Oficial de Ingenieros Técnicos Agrícolas de Centro (COITAC)",
+    "Website": "Web",
+    "Last updated: December 2026.": "Última actualización: diciembre de 2026.",
+    "Sergio Altares-López, PhD | Academic Website": "Sergio Altares-López, PhD | Web académica",
+    "Portrait of Sergio Altares-López": "Retrato de Sergio Altares-López",
+    "Illustration of a quantum circuit combined with a neural network": "Ilustración de un circuito cuántico combinado con una red neuronal",
+    "Illustration of a brain surrounded by MRI scans and neural networks": "Ilustración de un cerebro rodeado de resonancias y redes neuronales",
+    "Illustration of farmland monitored by satellite and drone with data maps": "Ilustración de campos de cultivo vigilados por satélite y dron con mapas de datos",
+    "Sergio Altares-López signing a book at the Madrid Book Fair": "Sergio Altares-López firmando un libro en la Feria del Libro de Madrid",
+    "Cover of the bilingual book Tecnoaventuras / Technoadventures": "Portada del libro bilingüe Tecnoaventuras / Technoadventures",
+    "Sergio Altares-López setting up a neuronavigation system on a head phantom": "Sergio Altares-López preparando un sistema de neuronavegación sobre un maniquí de cabeza",
+    "Brain MRI maps showing model attention in sagittal and axial views for CDR 0, 0.5 and 1": "Mapas de resonancia cerebral con la atención del modelo en cortes sagital y axial para CDR 0, 0,5 y 1",
+    "Maps comparing the real NDVI vegetation index with the forecast of a hybrid quantum model": "Mapas que comparan el índice de vegetación NDVI real con la predicción de un modelo cuántico híbrido",
+    "Illustration of the entrance path and gardens of the ETSISI building": "Ilustración del camino de entrada y los jardines de la ETSISI"
+  };
+  const textos = [];
+  const recorrido = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (recorrido.nextNode()) {
+    const nodo = recorrido.currentNode, clave = nodo.data.trim().replace(/\s+/g, " ");
+    if (Object.hasOwn(ES, clave) && !nodo.parentElement.closest("script")) textos.push([nodo, "data", nodo.data, nodo.data.replace(nodo.data.trim(), () => nodo.parentElement.dataset.es || ES[clave])]);
+  }
+  document.querySelectorAll("img[alt]").forEach(img => {
+    if (Object.hasOwn(ES, img.alt)) textos.push([img, "alt", img.alt, ES[img.alt]]);
+  });
+  const tituloIngles = document.title;
+  let titulo = tituloIngles;
+  function traducir(idioma) {
+    const es = idioma === "es";
+    textos.forEach(([nodo, campo, ingles, espanol]) => { nodo[campo] = es ? espanol : ingles; });
+    titulo = es ? ES[tituloIngles] || tituloIngles : tituloIngles;
+    document.documentElement.lang = es ? "es" : "en";
+    document.querySelectorAll("[data-idioma]").forEach(b => b.setAttribute("aria-pressed", b.dataset.idioma === (es ? "es" : "en")));
+  }
+  function ponerTitulo() {
+    const actual = document.querySelector(".menu [aria-current]");
+    document.title = document.body.classList.contains("en-home") || !actual ? titulo : actual.textContent + " | Sergio Altares-López";
+  }
+  document.querySelectorAll("[data-idioma]").forEach(b => b.addEventListener("click", () => {
+    traducir(b.dataset.idioma);
+    ponerTitulo();
+    try { localStorage.setItem("idioma", b.dataset.idioma); } catch (e) {}
+  }));
+  // Idioma al entrar: el del enlace (?lang=es), el último elegido o inglés
+  let inicial = new URLSearchParams(location.search).get("lang");
+  try { inicial = inicial || localStorage.getItem("idioma"); } catch (e) {}
+  traducir(inicial);
+
   // Páginas: muestra solo la que corresponde al enlace pulsado.
-  const titulo = document.title;
   const enlacesMenu = document.querySelectorAll(".menu ul a");
   function abrir() {
     const id = location.hash.slice(1) || "home";
@@ -780,11 +954,10 @@
     document.body.classList.toggle("en-home", pagina === "home");
     enlacesMenu.forEach(a => {
       const d = document.getElementById(a.hash.slice(1)).closest("[data-page]");
-      if (d && d.dataset.page === pagina) {
-        a.setAttribute("aria-current", "page");
-        document.title = pagina === "home" ? titulo : a.textContent + " | Sergio Altares-López";
-      } else a.removeAttribute("aria-current");
+      if (d && d.dataset.page === pagina) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
     });
+    ponerTitulo();
     const primero = bloques.find(b => b.dataset.page === pagina);
     if (!destino || primero === bloque && (destino === bloque || id === "experience")) window.scrollTo({ top: 0, behavior: "instant" });
     else destino.scrollIntoView({ behavior: "instant" });
